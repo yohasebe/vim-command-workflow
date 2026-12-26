@@ -1,0 +1,478 @@
+# One command per line; columns are separated by two or more spaces and "_" means empty.
+#
+#   id    category.name; the name is the cheat sheet's when it has the command
+#   keys  what is shown, in Vim's notation; alternatives are joined with " or "
+#   send  what is typed; when empty it follows from the first of the keys:
+#         [optional] parts are dropped, typing stops at the first {placeholder},
+#         and a complete ":" command is entered. "none" means it can only be copied
+#   mode  n: normal (Esc is typed first), x: visual, i: insert, t: literal text
+#   help  Vim help tag; when empty it follows from the keys
+#   en ja descriptions; when empty they come from the cheat sheet
+
+global.helpForKeyword       :h[elp] {keyword}        _  n  _  _  _
+global.saveAsFile           :sav[eas] {file}         _  n  _  _  _
+global.closePane            :clo[se]                 _  n  _  _  _
+global.colonTerminal        :ter[minal]              _  n  _  _  _
+global.K                    K                        _  n  _  _  _
+
+cursorMovement.h            h                        _  n  _  _  _
+cursorMovement.j            j                        _  n  _  _  _
+cursorMovement.k            k                        _  n  _  _  _
+cursorMovement.l            l                        _  n  _  _  _
+cursorMovement.gj           gj                       _  n  _  _  _
+cursorMovement.gk           gk                       _  n  _  _  _
+cursorMovement.H            H                        _  n  _  _  _
+cursorMovement.M            M                        _  n  _  _  _
+cursorMovement.L            L                        _  n  _  _  _
+cursorMovement.w            w                        _  n  _  _  _
+cursorMovement.W            W                        _  n  _  _  _
+cursorMovement.e            e                        _  n  _  _  _
+cursorMovement.E            E                        _  n  _  _  _
+cursorMovement.b            b                        _  n  _  _  _
+cursorMovement.B            B                        _  n  _  _  _
+cursorMovement.ge           ge                       _  n  _  _  _
+cursorMovement.gE           gE                       _  n  _  _  _
+cursorMovement.percent      %                        _  n  _  _  _
+cursorMovement.zero         0                        _  n  _  _  _
+cursorMovement.caret        ^                        _  n  _  _  _
+cursorMovement.dollar       $                        _  n  _  _  _
+cursorMovement.g_           g_                       _  n  _  _  _
+cursorMovement.gg           gg                       _  n  _  _  _
+cursorMovement.G            G                        _  n  _  _  _
+cursorMovement.fiveG        5gg or 5G                _  n  gg  _  _
+cursorMovement.column       {n}|                     none  n  bar  move to column {n} of the line  行の {n} 桁目に移動
+cursorMovement.plus         + or <CR>                _  n  +  move to the first non-blank character of the next line  次の行の最初の非空白文字に移動
+cursorMovement.minus        -                        _  n  _  move to the first non-blank character of the previous line  前の行の最初の非空白文字に移動
+cursorMovement.gm           gm                       _  n  _  move to the middle of the screen line  画面上の行の中央に移動
+cursorMovement.gd           gd                       _  n  _  _  _
+cursorMovement.gD           gD                       _  n  _  _  _
+cursorMovement.fx           f{char}                  _  n  f  jump to next occurrence of a character on the line  行内の次の指定文字に移動
+cursorMovement.tx           t{char}                  _  n  t  jump to before next occurrence of a character on the line  行内の次の指定文字の手前に移動
+cursorMovement.Fx           F{char}                  _  n  F  jump to previous occurrence of a character on the line  行内の前の指定文字に移動
+cursorMovement.Tx           T{char}                  _  n  T  jump to after previous occurrence of a character on the line  行内の前の指定文字の直後に移動
+cursorMovement.semicolon    ;                        _  n  _  _  _
+cursorMovement.comma        ,                        _  n  _  _  _
+cursorMovement.closeCurlyBrace  }                    _  n  _  _  _
+cursorMovement.openCurlyBrace   {                    {  n  {  _  _
+cursorMovement.closeParen   )                        _  n  _  jump to next sentence  次の文に移動
+cursorMovement.openParen    (                        _  n  _  jump to previous sentence  前の文に移動
+cursorMovement.closeSection  ]]                      _  n  _  jump to next section (or function, depending on the file type)  次のセクション（ファイルの種類によっては関数）に移動
+cursorMovement.openSection  [[                       [[  n  [[  jump to previous section (or function, depending on the file type)  前のセクション（ファイルの種類によっては関数）に移動
+cursorMovement.unmatchedOpen   [{                    [{  n  [{  jump to the enclosing {  囲んでいる { に移動
+cursorMovement.unmatchedClose  ]}                    _  n  _  jump to the enclosing }  囲んでいる } に移動
+cursorMovement.centerCursor  zz                      _  n  _  _  _
+cursorMovement.topCursor    zt                       _  n  _  _  カーソル行を画面の一番上に
+cursorMovement.bottomCursor  zb                      _  n  _  _  カーソル行を画面の一番下に
+cursorMovement.CtrlPluse    <C-e>                    _  n  _  _  _
+cursorMovement.CtrlPlusy    <C-y>                    _  n  _  _  _
+cursorMovement.CtrlPlusb    <C-b>                    _  n  _  _  _
+cursorMovement.CtrlPlusf    <C-f>                    _  n  _  _  _
+cursorMovement.CtrlPlusu    <C-u>                    _  n  _  _  _
+cursorMovement.CtrlPlusd    <C-d>                    _  n  _  _  _
+
+insertMode.i                i                        _  n  _  _  _
+insertMode.I                I                        _  n  _  _  _
+insertMode.a                a                        _  n  _  _  _
+insertMode.A                A                        _  n  _  _  _
+insertMode.o                o                        _  n  _  _  _
+insertMode.O                O                        _  n  _  _  _
+insertMode.ea               ea                       _  n  e  _  _
+insertMode.gi               gi                       _  n  _  insert where insert mode was last stopped  最後に挿入モードを終えた位置から挿入
+insertMode.gI               gI                       _  n  _  insert at column 1 of the line  行の 1 桁目に挿入
+insertMode.ctrlPlush        <C-h>                    _  i  _  _  _
+insertMode.ctrlPlusw        <C-w>                    _  i  _  _  _
+insertMode.ctrlPlusu        <C-u>                    _  i  _  delete everything before the cursor on the line during insert mode  挿入モード中にカーソルより前の入力を消去
+insertMode.ctrlPlusj        <C-j>                    _  i  _  _  _
+insertMode.ctrlPlust        <C-t>                    _  i  _  _  _
+insertMode.ctrlPlusd        <C-d>                    _  i  _  _  _
+insertMode.ctrlPlusn        <C-n>                    _  i  _  _  _
+insertMode.ctrlPlusp        <C-p>                    _  i  _  _  _
+insertMode.ctrlPlusrx       <C-r>{register}          _  i  i_CTRL-R  _  _
+insertMode.insertYank       <C-r>0                   _  i  i_CTRL-R  insert the last yanked text during insert mode  挿入モード中に直前にヤンクした内容を挿入
+insertMode.insertClipboard  <C-r>+                   _  i  i_CTRL-R  insert the system clipboard during insert mode  挿入モード中にシステムクリップボードの内容を挿入
+insertMode.CtrlrEqual       <C-r>={expression}       _  i  i_CTRL-R_=  insert the result of an expression during insert mode  挿入モード中に式の計算結果を挿入
+insertMode.ctrlPlusox       <C-o>{command}           _  i  _  _  _
+insertMode.completeFile     <C-x><C-f>               _  i  i_CTRL-X_CTRL-F  complete a file name during insert mode  挿入モード中にファイル名を補完
+insertMode.completeLine     <C-x><C-l>               _  i  i_CTRL-X_CTRL-L  complete a whole line during insert mode  挿入モード中に行全体を補完
+insertMode.completeOmni     <C-x><C-o>               _  i  i_CTRL-X_CTRL-O  omni completion during insert mode  挿入モード中にオムニ補完
+insertMode.ctrlPlusy        <C-y>                    _  i  i_CTRL-Y  insert the character above the cursor during insert mode  挿入モード中に真上の文字を挿入
+insertMode.ctrlPluse        <C-e>                    _  i  i_CTRL-E  insert the character below the cursor during insert mode  挿入モード中に真下の文字を挿入
+insertMode.digraph          <C-k>{char1}{char2}      _  i  i_CTRL-K  insert a digraph (special character) during insert mode  挿入モード中にダイグラフ（特殊文字）を挿入
+insertMode.literal          <C-v>{code}              _  i  i_CTRL-V  insert a character literally or by its code during insert mode  挿入モード中に文字をそのまま、またはコードで挿入
+insertMode.Esc              <Esc>                    _  i  i_<Esc>  _  _
+
+editing.r                   r{char}                  _  n  r  _  _
+editing.R                   R                        _  n  _  _  _
+editing.J                   J                        _  n  _  _  _
+editing.gJ                  gJ                       _  n  _  _  _
+editing.gwip                gwip                     _  n  gw  _  _
+editing.gqip                gqip                     _  n  gq  reformat paragraph and move to its end  段落を整形し、その末尾に移動
+editing.toggleChar          ~                        _  n  _  switch case of the character under the cursor  カーソル位置の文字の大文字と小文字を入れ替え
+editing.gTilde              g~{motion}               _  n  g~  _  _
+editing.gu                  gu{motion}               _  n  gu  _  _
+editing.gU                  gU{motion}               _  n  gU  _  _
+editing.cc                  cc                       _  n  _  _  _
+editing.cDollar             C or c$                  _  n  _  _  _
+editing.ciw                 ciw                      _  n  iw  _  _
+editing.cw                  cw or ce                 _  n  _  _  _
+editing.changeMatch         cgn                      _  n  gn  change next search match (repeat with .)  次の検索結果を変更（. で繰り返し）
+editing.s                   s                        _  n  _  _  _
+editing.S                   S                        _  n  _  _  _
+editing.xp                  xp                       _  n  x  _  _
+editing.u                   u                        _  n  _  _  _
+editing.U                   U                        _  n  _  _  _
+editing.CtrlPlusr           <C-r>                    _  n  _  _  _
+editing.earlierText         g-                       _  n  _  go to older text state (across undo branches)  1 つ前のテキストの状態に戻る（アンドゥの枝をまたぐ）
+editing.laterText           g+                       _  n  _  go to newer text state (across undo branches)  1 つ後のテキストの状態に進む（アンドゥの枝をまたぐ）
+editing.earlier             :ea[rlier] {period}      _  n  _  go back in time, e.g. 10m, 2h  指定した時間だけ前の状態に戻る（10m、2h など）
+editing.later               :lat[er] {period}        _  n  _  go forward in time, e.g. 10m, 2h  指定した時間だけ後の状態に進む（10m、2h など）
+editing.undolist            :undol[ist]              _  n  _  list the leaves of the undo tree  アンドゥツリーの一覧を表示
+editing.dot                 .                        _  n  _  _  _
+editing.Ctrla               <C-a>                    _  n  _  increment number  数値を増やす
+editing.Ctrlx               <C-x>                    _  n  _  decrement number  数値を減らす
+editing.addBlankBelow       :pu =''                  _  n  _  add a blank line below  下に空行を追加
+editing.duplicateLine       :t.                      _  n  :t  duplicate the line below  行を下に複製
+editing.moveLineDown        :m +1                    _  n  _  move the line down  行を 1 つ下に移動
+editing.moveLineUp          :m -2                    _  n  _  move the line up  行を 1 つ上に移動
+editing.sort                :%sort                   _  n  :sort  sort all lines  全ての行を並べ替え
+editing.sortUnique          :%sort u                 _  n  :sort  sort all lines and remove duplicates  全ての行を並べ替え、重複を削除
+editing.stripTrailing       :%s/\s\+$//e             _  n  :s  remove trailing whitespace throughout file  ファイル全体の行末の空白を削除
+editing.filter              :%!{command}             _  n  :range!  filter the file through an external command  ファイル全体を外部コマンドに通す
+editing.normal              :%norm {commands}        _  n  :normal  run normal mode commands on every line  全ての行でノーマルモードのコマンドを実行
+
+textObjects.changeQuotes    ci"                      _  n  iquote  change inside double quotes  " " の内側を変更
+textObjects.changeSingle    ci'                      _  n  i'  change inside single quotes  ' ' の内側を変更
+textObjects.changeParens    ci(                      _  n  i(  change inside ()  ( ) の内側を変更
+textObjects.changeBraces    ciB or ci{               _  n  iB  change inside {}  { } の内側を変更
+textObjects.changeBrackets  ci]                      _  n  i]  change inside []  [ ] の内側を変更
+textObjects.changeTag       cit                      _  n  it  change inside a tag  タグの内側を変更
+textObjects.deleteQuotes    di"                      _  n  iquote  delete inside double quotes  " " の内側を消去
+textObjects.deleteParens    di(                      _  n  i(  delete inside ()  ( ) の内側を消去
+textObjects.deleteAParens   da(                      _  n  a(  delete a () block including the parentheses  ( ) を括弧ごと消去
+textObjects.deleteBraces    diB or di{               _  n  iB  delete inside {}  { } の内側を消去
+textObjects.deleteATag      dat                      _  n  at  delete a tag block including the tags  タグのブロックをタグごと消去
+textObjects.deletePara      dap                      _  n  ap  delete a paragraph  段落を消去
+textObjects.yankQuotes      yi"                      _  n  iquote  yank (copy) inside double quotes  " " の内側をヤンク（コピー）
+textObjects.yankParens      yi(                      _  n  i(  yank (copy) inside ()  ( ) の内側をヤンク（コピー）
+textObjects.yankPara        yap                      _  n  ap  yank (copy) a paragraph  段落をヤンク（コピー）
+textObjects.selectPara      vip                      _  n  ip  select a paragraph  段落を選択
+textObjects.selectWord      viw                      _  n  iw  select the word under the cursor  カーソル下の単語を選択
+
+markingText.v               v                        _  n  _  _  文字単位のビジュアルモードを開始
+markingText.V               V                        _  n  _  _  _
+markingText.CtrlPlusv       <C-v>                    _  n  _  _  _
+markingText.all             ggVG                     _  n  V  select the whole file  ファイル全体を選択
+markingText.gv              gv                       _  n  _  re-select the last selected text  直前の選択範囲を再選択
+markingText.o               o                        _  x  _  _  _
+markingText.O               O                        _  x  _  _  _
+markingText.aw              aw                       _  x  aw  _  _
+markingText.ab              ab                       _  x  ab  _  _
+markingText.aB              aB                       _  x  aB  _  _
+markingText.at              at                       _  x  at  _  _
+markingText.ap              ap                       _  x  ap  extend the selection to a paragraph  段落を選択
+markingText.aQuote          a"                       _  x  aquote  extend the selection to a double-quoted string  " " で囲まれた文字列を選択
+markingText.ib              ib                       _  x  ib  _  _
+markingText.iB              iB                       _  x  iB  _  _
+markingText.it              it                       _  x  it  _  _
+markingText.iQuote          i"                       _  x  iquote  extend the selection to the inside of double quotes  " " の内側を選択
+markingText.Esc             <Esc>                    _  x  v_<Esc>  _  _
+
+visualCommands.greaterThan  >                        _  x  v_>  _  _
+visualCommands.lessThan     <                        _  x  v_<  _  _
+visualCommands.y            y                        _  x  v_y  _  _
+visualCommands.d            d                        _  x  v_d  _  _
+visualCommands.c            c                        _  x  v_c  change marked text  選択範囲を変更
+visualCommands.r            r{char}                  _  x  v_r  replace every marked character  選択範囲の全ての文字を置き換え
+visualCommands.p            p                        _  x  v_p  replace marked text with a register  選択範囲をレジスタの内容で置き換え
+visualCommands.J            J                        _  x  v_J  join marked lines  選択した行を結合
+visualCommands.format       gq                       _  x  v_gq  reformat marked lines  選択した行を整形
+visualCommands.indent       =                        _  x  v_=  re-indent marked lines  選択した行を再インデント
+visualCommands.tilde        ~                        _  x  v_~  _  _
+visualCommands.u            u                        _  x  v_u  _  _
+visualCommands.U            U                        _  x  v_U  _  _
+visualCommands.blockInsert  I                        _  x  v_b_I  insert before every line of a block  矩形の各行の手前に挿入
+visualCommands.blockAppend  A                        _  x  v_b_A  append after every line of a block  矩形の各行の後ろに追加
+visualCommands.blockAppendEnd  $A                    _  x  v_b_A  append to the end of every line of a block  矩形の各行の行末に追加
+visualCommands.sequence     g<C-a>                   _  x  v_g_CTRL-A  turn marked numbers into an increasing sequence  選択した数値を連番に
+visualCommands.commandLine  :{command}               :  x  v_:  run a command on the marked lines  選択した行にコマンドを実行
+visualCommands.substitute   :s/{old}/{new}/g         _  x  :s  replace in the marked lines  選択した行の中で置換
+
+registers.show              :reg[isters]             _  n  _  _  _
+registers.pasteRegisterX    "xp                      _  n  quote  _  _
+registers.yankIntoRegisterX  "xy                     _  x  quote  _  _
+registers.quotePlusy        "+y                      _  x  quoteplus  _  _
+registers.quotePlusp        "+p                      _  n  quoteplus  _  _
+registers.yankLineClipboard  "+yy                    _  n  quoteplus  yank a line into the system clipboard register  行をシステムクリップボードにヤンク
+registers.yankAllClipboard  :%y +                    _  n  :y  yank the whole file into the system clipboard register  ファイル全体をシステムクリップボードにヤンク
+registers.pasteYanked       "0p                      _  n  quote0  paste the last yanked text (not deleted text)  直前にヤンクした内容をペースト（消去した内容ではなく）
+registers.blackHole         "_d{motion}              _  n  quote_  delete without changing any register  レジスタを変えずに消去
+
+marks.list                  :marks                   _  n  _  _  _
+marks.currentPositionA      ma                       _  n  m  _  _
+marks.jumpPositionA         `a                       _  n  `a  _  _
+marks.jumpLineA             'a                       _  n  'a  jump to the line of mark a  マーク「a」の行に移動
+marks.yankToMarkA           y`a                      _  n  `a  _  _
+marks.deleteMarks           :delm[arks]!             _  n  :delmarks  delete all lowercase marks in the buffer  バッファ内の小文字のマークを全て削除
+marks.backtick0             `0                       _  n  `0  _  _
+marks.backtickQuote         `"                       _  n  `quote  _  _
+marks.backtickDot           `.                       _  n  `.  _  _
+marks.lastInsert            `^                       _  n  `^  go to the position where insert mode was last stopped  最後に挿入モードを終えた位置に移動
+marks.backtickBacktick      ``                       _  n  ``  _  _
+marks.colonjumps            :ju[mps]                 _  n  _  _  _
+marks.ctrlPlusi             <C-i>                    _  n  _  _  _
+marks.ctrlPluso             <C-o>                    _  n  _  _  _
+marks.colonchanges          :changes                 _  n  _  _  _
+marks.gcomma                g,                       _  n  _  _  _
+marks.gsemicolon            g;                       _  n  _  _  _
+marks.ctrlPlusCloseSquare   <C-]>                    _  n  _  _  _
+marks.tagBack               <C-t>                    _  n  _  jump back from the tag  タグのジャンプ元に戻る
+marks.gf                    gf                       _  n  _  go to the file under the cursor  カーソル下のファイルを開く
+marks.gx                    gx                       _  n  _  open the URL or file under the cursor with the system application  カーソル下の URL やファイルを標準のアプリで開く
+
+macros.recordA              qa                       _  n  q  _  _
+macros.stopRecording        q                        _  n  _  _  _
+macros.runA                 @a                       _  n  @  _  _
+macros.rerun                @@                       _  n  _  _  _
+macros.runOnLines           :%norm @a                _  n  :normal  run macro a on every line  マクロ a を全ての行で実行
+
+cutAndPaste.yy              yy                       _  n  _  _  _
+cutAndPaste.twoyy           2yy                      _  n  yy  _  _
+cutAndPaste.yw              yw                       _  n  y  _  _
+cutAndPaste.yiw             yiw                      _  n  iw  _  _
+cutAndPaste.yaw             yaw                      _  n  aw  _  _
+cutAndPaste.yDollar         y$                       _  n  y  _  _
+cutAndPaste.yankAll         :%y                      _  n  :y  yank (copy) the whole file  ファイル全体をヤンク（コピー）
+cutAndPaste.p               p                        _  n  _  _  _
+cutAndPaste.P               P                        _  n  _  _  _
+cutAndPaste.gp              gp                       _  n  _  _  _
+cutAndPaste.gP              gP                       _  n  _  _  _
+cutAndPaste.dd              dd                       _  n  _  _  _
+cutAndPaste.twodd           2dd                      _  n  dd  _  _
+cutAndPaste.dw              dw                       _  n  d  _  _
+cutAndPaste.diw             diw                      _  n  iw  _  _
+cutAndPaste.daw             daw                      _  n  aw  _  _
+cutAndPaste.dDollar         D or d$                  _  n  _  _  行末まで消去（カット）
+cutAndPaste.dZero           d0                       _  n  d  delete (cut) to the start of the line  行頭まで消去（カット）
+cutAndPaste.x               x                        _  n  _  _  _
+cutAndPaste.X               X                        _  n  _  delete (cut) the character before the cursor  カーソルの前の文字を 1 つ消去（カット）
+cutAndPaste.threeToFiveD    :3,5d                    _  n  :d  _  _
+cutAndPaste.toEndD          :.,$d                    _  n  :d  delete from the current line to the end of the file  現在の行からファイルの末尾まで消去
+cutAndPaste.toStartD        :1,.d                    _  n  :d  delete from the start of the file to the current line  ファイルの先頭から現在の行まで消去
+cutAndPaste.deleteAll       :%d                      _  n  :d  delete all lines  全ての行を消去
+cutAndPaste.gPatternD       :g/{pattern}/d           _  n  :g  _  パターンを含む行を全て削除
+cutAndPaste.gNotPatternD    :g!/{pattern}/d or :v/{pattern}/d  _  n  :v  _  パターンを含まない行を全て削除
+cutAndPaste.blankLinesD     :g/^\s*$/d               _  n  :g  delete all blank lines  空行を全て削除
+
+indentText.greaterThanGreaterThan  >>                _  n  _  _  _
+indentText.lessThanLessThan  <<                      _  n  _  _  _
+indentText.greaterThanPercent  >%                    _  n  >  _  _
+indentText.lessThanPercent  <%                       _  n  <  _  () や {} のブロックを字上げ（カーソルが括弧にあるとき)
+indentText.greaterThanib    >ib                      _  n  ib  _  _
+indentText.greaterThanat    >at                      _  n  at  _  _
+indentText.lineIndent       ==                       _  n  _  re-indent line  行を再インデント
+indentText.3==              3==                      _  n  ==  _  _
+indentText.=Percent         =%                       _  n  =  _  _
+indentText.=iB              =iB                      _  n  iB  _  _
+indentText.gg=G             gg=G                     _  n  =  _  _
+indentText.closeSquarep     ]p                       _  n  _  _  _
+indentText.retab            :ret[ab]                 _  n  _  convert tabs to match the current settings  タブを現在の設定に合わせて変換
+
+exiting.colonw              :w[rite]                 _  n  _  _  _
+exiting.writeFile           :w[rite] {file}          _  n  :w_f  write (save) to another file  別のファイルに書き出す（保存）
+exiting.update              :up[date]                _  n  _  write (save) only if the file has changed  変更があるときだけ保存
+exiting.colonwsudo          :w !sudo tee %           _  n  :w_c  _  _
+exiting.colonwq             :wq or :x or ZZ          _  n  _  _  _
+exiting.colonq              :q[uit]                  _  n  _  _  _
+exiting.colonqbang          :q! or ZQ                _  n  _  _  _
+exiting.colonwqa            :wqa                     _  n  _  _  _
+exiting.quitAll             :qa[ll]                  _  n  _  quit all windows (fails if there are unsaved changes)  全てのウィンドウを閉じて終了（未保存の変更があれば失敗）
+exiting.quitAllBang         :qa!                     _  n  _  quit all windows and throw away unsaved changes  未保存の変更を破棄して全て終了
+
+searchAndReplace.forwardSlashPattern   /{pattern}    _  n  _  _  パターンを検索
+searchAndReplace.questionMarkPattern   ?{pattern}    _  n  _  _  パターンを逆方向に検索
+searchAndReplace.backslashVpattern     /\v{pattern}  _  n  /\v  _  _
+searchAndReplace.ignoreCase  /\c{pattern}            _  n  /\c  search ignoring case  大文字と小文字を区別せずに検索
+searchAndReplace.n          n                        _  n  _  _  _
+searchAndReplace.N          N                        _  n  _  _  _
+searchAndReplace.asterisk   *                        _  n  star  next whole word under cursor  カーソル下の単語を順方向に検索
+searchAndReplace.hash       #                        _  n  _  previous whole word under cursor  カーソル下の単語を逆方向に検索
+searchAndReplace.gStar      g*                       _  n  gstar  next partial match of the word under cursor  カーソル下の単語を順方向に検索（部分一致）
+searchAndReplace.gn         gn                       _  n  _  select the next search match  次の検索結果を選択
+searchAndReplace.substituteLine  :s/{old}/{new}/g    _  n  :s  replace all old with new on the line  行内のすべての old を new に置換
+searchAndReplace.colonPercentForwardSlashOldForwardSlashNewForwardSlashg   :%s/{old}/{new}/g   _  n  :s  _  _
+searchAndReplace.colonPercentForwardSlashOldForwardSlashNewForwardSlashgc  :%s/{old}/{new}/gc  _  n  :s  _  _
+searchAndReplace.repeatSubstitute  g&                _  n  _  repeat the last substitution throughout file  直前の置換をファイル全体で繰り返す
+searchAndReplace.countMatches  :%s///gn              _  n  count-items  count matches of the last search pattern  直前の検索パターンの一致数を数える
+searchAndReplace.colonnoh   :noh[lsearch]            _  n  _  _  _
+searchAndReplace.global     :g/{pattern}/{command}   _  n  :g  run a command on all lines containing pattern  パターンを含む全ての行でコマンドを実行
+searchAndReplace.searchHistory  q/                   _  n  _  open the search history window  検索履歴のウィンドウを開く
+
+searchMultipleFiles.colonvimgrep  :vim[grep] /{pattern}/ {file}  _  n  _  _  _
+searchMultipleFiles.grep    :gr[ep] {pattern}        _  n  _  search in files with an external program  外部プログラムで複数のファイルを検索
+searchMultipleFiles.coloncn  :cn[ext]                _  n  _  _  _
+searchMultipleFiles.coloncp  :cp[revious]            _  n  _  _  _
+searchMultipleFiles.coloncopen  :cope[n]             _  n  _  _  _
+searchMultipleFiles.coloncclose  :ccl[ose]           _  n  _  _  _
+searchMultipleFiles.cdo     :cdo {command}           _  n  _  run a command on every entry in the quickfix list  Quickfix リストの各項目でコマンドを実行
+searchMultipleFiles.cfdo    :cfd[o] {command}        _  n  _  run a command on every file in the quickfix list  Quickfix リストの各ファイルでコマンドを実行
+searchMultipleFiles.lopen   :lope[n]                 _  n  _  open the location list window  ロケーションリストのウィンドウを開く
+
+tabs.colonTabNew            :tabnew or :tabnew {file}  _  n  _  _  _
+tabs.ctrlPluswT             <C-w>T                   _  n  _  _  _
+tabs.gt                     gt or :tabn[ext]         _  n  _  _  _
+tabs.gT                     gT or :tabp[revious]     _  n  _  _  _
+tabs.hashgt                 {n}gt                    none  n  gt  move to tab number {n}  {n} 番目のタブに移動
+tabs.lastTab                g<Tab>                   _  n  g<Tab>  go to the last accessed tab  直前に開いていたタブに移動
+tabs.colontabmove           :tabm[ove] {n}           _  n  _  _  _
+tabs.colontabc              :tabc[lose]              _  n  _  _  _
+tabs.colontabo              :tabo[nly]               _  n  _  _  _
+tabs.colontabdo             :tabdo {command}         _  n  _  _  _
+tabs.tabs                   :tabs                    _  n  _  list all tabs  タブの一覧を表示
+
+workingWithMultipleFiles.colone  :e[dit] {file}      _  n  _  _  _
+workingWithMultipleFiles.reload  :e[dit]!            _  n  _  reload the file and throw away unsaved changes  未保存の変更を破棄してファイルを読み直す
+workingWithMultipleFiles.enew  :ene[w]               _  n  _  open a new empty buffer  空の新しいバッファを開く
+workingWithMultipleFiles.explore  :e %:h               _  n  :edit  browse the directory of the current file  現在のファイルのフォルダを一覧表示
+workingWithMultipleFiles.read  :r[ead] {file}        _  n  _  insert the contents of a file below the cursor  ファイルの内容をカーソルの下に挿入
+workingWithMultipleFiles.readCommand  :r[ead] !{command}  _  n  :r!  insert the output of a shell command below the cursor  シェルコマンドの出力をカーソルの下に挿入
+workingWithMultipleFiles.colonWa  :wa[ll]            _  n  _  save all changed buffers  変更のある全てのバッファを保存
+workingWithMultipleFiles.colonbnext  :bn[ext]        _  n  _  _  _
+workingWithMultipleFiles.colonbprev  :bp[revious]    _  n  _  _  _
+workingWithMultipleFiles.alternate  <C-^>            _  n  _  switch to the previously edited file  直前に編集していたファイルに切り替え
+workingWithMultipleFiles.colonbd  :bd[elete]         _  n  _  _  _
+workingWithMultipleFiles.colonbnumber  :b[uffer] {n}  _  n  _  go to a buffer by number  番号を指定してバッファに移動
+workingWithMultipleFiles.colonbfile  :b[uffer] {file}  _  n  _  _  _
+workingWithMultipleFiles.colonls  :ls or :buffers    _  n  _  _  _
+workingWithMultipleFiles.colonsp  :sp[lit] {file}    _  n  _  _  _
+workingWithMultipleFiles.colonvsp  :vs[plit] {file}  _  n  _  _  _
+workingWithMultipleFiles.colonvertba  :vert[ical] ba[ll]  _  n  :ba  _  _
+workingWithMultipleFiles.colontabba  :tab ba[ll]     _  n  :tab  _  _
+workingWithMultipleFiles.ctrlPlusws  <C-w>s          _  n  _  _  _
+workingWithMultipleFiles.ctrlPluswv  <C-w>v          _  n  _  _  _
+workingWithMultipleFiles.ctrlPlusww  <C-w>w          _  n  _  _  _
+workingWithMultipleFiles.ctrlPluswq  <C-w>q          _  n  _  _  _
+workingWithMultipleFiles.windowOnly  <C-w>o or :on[ly]  _  n  _  close all other windows  他のウィンドウを全て閉じる
+workingWithMultipleFiles.ctrlPluswx  <C-w>x          _  n  _  _  _
+workingWithMultipleFiles.rotate  <C-w>r              _  n  _  rotate windows  ウィンドウの位置を入れ替える
+workingWithMultipleFiles.ctrlPlusw=  <C-w>=          _  n  _  _  _
+workingWithMultipleFiles.windowMaxHeight  <C-w>_     _  n  _  maximize window height  ウィンドウの高さを最大に
+workingWithMultipleFiles.windowMaxWidth   <C-w>|     _  n  CTRL-W_bar  maximize window width  ウィンドウの幅を最大に
+workingWithMultipleFiles.windowTaller   <C-w>+       _  n  _  make window taller  ウィンドウを高くする
+workingWithMultipleFiles.windowShorter  <C-w>-       _  n  _  make window shorter  ウィンドウを低くする
+workingWithMultipleFiles.windowWider    <C-w>>       _  n  _  make window wider  ウィンドウを広くする
+workingWithMultipleFiles.windowNarrower  <C-w><      _  n  _  make window narrower  ウィンドウを狭くする
+workingWithMultipleFiles.ctrlPluswh  <C-w>h          _  n  _  _  左のウィンドウ（垂直分割）にカーソル移動
+workingWithMultipleFiles.ctrlPluswl  <C-w>l          _  n  _  _  右のウィンドウ（垂直分割）にカーソル移動
+workingWithMultipleFiles.ctrlPluswj  <C-w>j          _  n  _  _  _
+workingWithMultipleFiles.ctrlPluswk  <C-w>k          _  n  _  _  _
+workingWithMultipleFiles.ctrlPluswH  <C-w>H          _  n  _  _  _
+workingWithMultipleFiles.ctrlPluswL  <C-w>L          _  n  _  _  _
+workingWithMultipleFiles.ctrlPluswJ  <C-w>J          _  n  _  _  _
+workingWithMultipleFiles.ctrlPluswK  <C-w>K          _  n  _  _  _
+
+folds.zf                    zf{motion}               _  n  zf  _  _
+folds.zd                    zd                       _  n  _  _  _
+folds.za                    za                       _  n  _  _  _
+folds.zo                    zo                       _  n  _  _  _
+folds.zc                    zc                       _  n  _  _  _
+folds.zr                    zr                       _  n  _  _  _
+folds.zm                    zm                       _  n  _  _  _
+folds.openAll               zR                       _  n  _  open all folds  全ての折りたたみを開く
+folds.closeAll              zM                       _  n  _  close all folds  全ての折りたたみを閉じる
+folds.next                  zj                       _  n  _  move to the start of the next fold  次の折りたたみの先頭に移動
+folds.previous              zk                       _  n  _  move to the end of the previous fold  前の折りたたみの末尾に移動
+folds.zi                    zi                       _  n  _  _  _
+
+diff.closeSquarec           ]c                       _  n  _  _  _
+diff.openSquarec            [c                       [c  n  [c  _  _
+diff.do                     do or :diffg[et]         _  n  _  _  _
+diff.dp                     dp or :diffpu[t]         _  n  _  _  _
+diff.diffsplit              :vert[ical] diffs[plit] {file}  _  n  :diffsplit  compare with another file side by side  別のファイルと左右に並べて比較
+diff.colonDiffthis          :diffthis                _  n  _  _  _
+diff.colonDiffupdate        :dif[fupdate]            _  n  _  _  _
+diff.colonDiffoff           :diffo[ff]               _  n  _  _  _
+
+spell.setSpellEnUs          :set spell spelllang=en_us  _  n  'spell'  turn on US English spell checking  スペルチェックをオンに（アメリカ英語）
+spell.setNoSpell            :set nospell             _  n  'spell'  turn off spell checking  スペルチェックをオフに
+spell.closeBrackets         ]s                       _  n  _  move to next misspelled word after the cursor  次のスペルミスに移動
+spell.openBrackets          [s                       [s  n  [s  move to previous misspelled word before the cursor  前のスペルミスに移動
+spell.z=                    z=                       _  n  _  suggest spellings for the word under/after the cursor  カーソル下の単語の修正候補を表示
+spell.zg                    zg                       _  n  _  add word to spell list  単語を辞書に追加
+spell.zw                    zw                       _  n  _  mark word as bad/misspelling  単語をスペルミスとして登録
+spell.zug                   zug                      _  n  _  undo adding the word to the spell list  単語の辞書への追加を取り消し
+
+settings.number             :set nu[mber]!           _  n  'number'  toggle line numbers  行番号の表示を切り替え
+settings.relativenumber     :set rnu!                _  n  'relativenumber'  toggle relative line numbers  相対行番号の表示を切り替え
+settings.wrap               :set wrap!               _  n  'wrap'  toggle line wrapping  行の折り返しを切り替え
+settings.list               :set list!               _  n  'list'  toggle display of tabs and trailing spaces  タブや行末の空白の表示を切り替え
+settings.hlsearch           :set hls!                _  n  'hlsearch'  toggle highlighting of search matches  検索結果のハイライトを切り替え
+settings.ignorecase         :set ic!                 _  n  'ignorecase'  toggle case-insensitive search  検索で大文字と小文字を区別するかを切り替え
+settings.cursorline         :set cul!                _  n  'cursorline'  toggle highlighting of the cursor line  カーソル行の強調を切り替え
+settings.expandtab          :set et!                 _  n  'expandtab'  toggle using spaces instead of tabs  タブの代わりに空白を使うかを切り替え
+settings.tabwidth           :set ts={n} sw={n}       _  n  'tabstop'  set tab and indent width  タブとインデントの幅を設定
+settings.filetype           :set ft={type}           _  n  'filetype'  set the file type  ファイルの種類を設定
+settings.unixFormat         :set ff=unix             _  n  'fileformat'  use Unix line endings (LF)  改行コードを Unix 形式（LF）に
+settings.setFencUtf         :set fenc=utf-8          _  n  'fileencoding'  change file encoding to UTF-8  ファイルの文字コードを UTF-8 に
+settings.reopenEncoding     :e ++enc={encoding}      _  n  ++enc  reopen the file in another encoding  文字コードを指定してファイルを開き直す
+settings.syntax             :sy[ntax] on             _  n  :syntax-on  turn on syntax highlighting  シンタックスハイライトをオンに
+
+misc.shell                  :!{command}              _  n  _  run a shell command  シェルコマンドを実行
+misc.repeatCommand          @:                       _  n  _  repeat the last command-line command  直前のコマンドラインのコマンドを繰り返す
+misc.commandHistory         q:                       _  n  _  open the command history window  コマンド履歴のウィンドウを開く
+misc.fileInfo               <C-g>                    _  n  _  show the file name and position  ファイル名と位置を表示
+misc.wordCount              g<C-g>                   _  n  g_CTRL-G  count words, lines and characters  単語数、行数、文字数を表示
+misc.ga                     ga                       _  n  _  show the code of the character under the cursor  カーソル下の文字のコードを表示
+misc.redraw                 <C-l>                    _  n  _  redraw the screen  画面を再描画
+misc.messages               :mes[sages]              _  n  _  show past messages  過去のメッセージを表示
+misc.pwd                    :pw[d]                   _  n  _  show the current directory  現在のフォルダを表示
+misc.cdFile                 :cd %:h                  _  n  :cd  change to the directory of the current file  現在のファイルのフォルダに移動
+misc.make                   :mak[e]                  _  n  _  run make and collect errors in the quickfix list  make を実行し、エラーを Quickfix リストに集める
+
+neovim.comment              gcc                      _  n  gcc  toggle comment on the line  行のコメントを切り替え
+neovim.commentVisual        gc                       _  x  v_gc  toggle comment on the marked lines  選択した行のコメントを切り替え
+neovim.rename               grn                      _  n  grn  rename the symbol (LSP)  シンボルの名前を変更（LSP）
+neovim.codeAction           gra                      _  n  gra  select a code action (LSP)  コードアクションを選択（LSP）
+neovim.references           grr                      _  n  grr  list references (LSP)  参照の一覧を表示（LSP）
+neovim.implementation       gri                      _  n  gri  list implementations (LSP)  実装の一覧を表示（LSP）
+neovim.symbols              gO                       _  n  gO  list symbols in the file (LSP)  ファイル内のシンボルの一覧を表示（LSP）
+neovim.nextDiagnostic       ]d                       _  n  ]d-default  jump to next diagnostic  次の診断に移動
+neovim.previousDiagnostic   [d                       [d  n  [d-default  jump to previous diagnostic  前の診断に移動
+neovim.showDiagnostic       <C-w>d                   _  n  CTRL-W_d-default  show the diagnostic under the cursor  カーソル位置の診断を表示
+neovim.checkhealth          :checkh[ealth]           _  n  :checkhealth  check the health of Neovim  Neovim の状態を検査
+neovim.inspect              :Inspect                 _  n  _  show the highlight groups under the cursor  カーソル位置のハイライトグループを表示
+
+regex.backslash             \                        _  t  /\\  escape next character  次の文字をエスケープ
+regex.hat                   ^                        _  t  /^  start of line  行頭
+regex.dollar                $                        _  t  /$  end of line  行末
+regex.dot                   .                        _  t  /.  any single character  任意の 1 文字
+regex.star                  *                        _  t  /star  0 or more, as many as possible  0 回以上の繰り返し（最長）
+regex.tilde                 ~                        _  t  /~  last given substitute string  直前の置換文字列
+regex.range                 [...]                    _  t  /[]  any character in the brackets  括弧内のいずれかの文字
+regex.notRange              [^...]                   _  t  /[]  any character not in the brackets  括弧内以外の文字
+regex.ampersand             &                        _  t  s/\&  in replacement: the whole matched text  置換側で: 一致した文字列全体
+regex.backSlashLessThan     \<                       _  t  /\<  beginning of a word  単語の先頭
+regex.backSlashGreaterThan  \>                       _  t  /\>  end of a word  単語の末尾
+regex.group                 \(...\)                  _  t  /\(  group  グループ
+regex.backreference         \1                       _  t  /\1  text matched by the first group  1 番目のグループに一致した文字列
+regex.separator             \|                       _  t  /bar  separate alternatives  いずれかに一致（選択）
+regex.digit                 \d                       _  t  /\d  digit  数字
+regex.whitespace            \s                       _  t  /\s  whitespace (space or tab)  空白（スペースまたはタブ）
+regex.wordChar              \w                       _  t  /\w  word character  単語を構成する文字
+regex.newline               \n                       _  t  /\n  end of line (as a character)  改行
+regex.anyChar               \_.                      _  t  /\_.  any single character or end of line  任意の 1 文字または改行
+regex.oneOrMore             \+                       _  t  /\+  1 or more, as many as possible  1 回以上の繰り返し（最長）
+regex.backSlashEqual        \= or \?                 _  t  /\=  0 or 1  0 回または 1 回
+regex.nToM                  \{n,m}                   _  t  /\{  n to m, as many as possible  n 回以上 m 回以下の繰り返し
+regex.nQuantifier           \{n}                     _  t  /\{  exactly n  ちょうど n 回の繰り返し
+regex.atLeastN              \{n,}                    _  t  /\{  at least n, as many as possible  n 回以上の繰り返し
+regex.zeroToM               \{,m}                    _  t  /\{  0 to m, as many as possible  m 回以下の繰り返し
+regex.nonGreedyQuantifier   \{-}                     _  t  /\{-  0 or more, as few as possible  0 回以上の繰り返し（最短）
+regex.matchStart            \zs                      _  t  /\zs  start of the match  一致範囲の開始位置
+regex.matchEnd              \ze                      _  t  /\ze  end of the match  一致範囲の終了位置
+regex.positiveLookBehind    \@<=                     _  t  /\@<=  positive look-behind: \(atom\)\@<=pattern  肯定の後読み: \(atom\)\@<=pattern
+regex.positiveLookAhead     \@=                      _  t  /\@=  positive look-ahead: pattern\(atom\)\@=  肯定の先読み: pattern\(atom\)\@=
+regex.negativeLookBehind    \@<!                     _  t  /\@<!  negative look-behind: \(atom\)\@<!pattern  否定の後読み: \(atom\)\@<!pattern
+regex.negativeLookAhead     \@!                      _  t  /\@!  negative look-ahead: pattern\(atom\)\@!  否定の先読み: pattern\(atom\)\@!
+regex.replacePattern        :%s/{pattern}/new &/     _  n  s/\&  replace pattern by "new" followed by the match  一致した文字列の前に new を付ける
+regex.replacePatternByRegister  :%s/{pattern}/\=@a/  _  n  sub-replace-expression  replace pattern by the contents of register a  パターンをレジスタ a の内容で置換
+regex.countNumOccurrence    :%s/{pattern}//gn        _  n  count-items  count occurrences of pattern  パターンの出現回数を数える

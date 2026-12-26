@@ -1,0 +1,25 @@
+# id  icon  English  Japanese ("_": taken from the cheat sheet)  section of the cheat sheet, if not the id
+global                    global                    _                     _
+cursorMovement            cursorMovement            _                     _
+insertMode                insertMode                _                     _
+editing                   editing                   _                     _
+textObjects               markingText               Text objects          テキストオブジェクト
+markingText               markingText               _                     _
+visualCommands            visualCommands            _                     _
+registers                 registers                 _                     _
+marks                     marks                     _                     _
+macros                    macros                    _                     _
+cutAndPaste               cutAndPaste               _                     _
+indentText                indentText                _                     _
+exiting                   exiting                   _                     _
+searchAndReplace          searchAndReplace          _                     _
+searchMultipleFiles       searchMultipleFiles       _                     _
+tabs                      tabs                      _                     _
+workingWithMultipleFiles  workingWithMultipleFiles  _                     _
+folds                     diff                      Folds                 折りたたみ  diff
+diff                      diff                      _                     _
+spell                     spell                     Spell checking        スペルチェック
+settings                  misc                      Settings              設定
+misc                      misc                      Miscellaneous         その他
+neovim                    global                    Neovim                Neovim
+regex                     regex                     Regular expressions   正規表現

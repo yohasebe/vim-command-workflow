@@ -1,0 +1,363 @@
+{
+  "title": "සිංහල",
+  "lang": "si_lk",
+  "lang_tag": "si",
+  "cursorMovement": {
+    "title": "කර්සරය එහා මෙහා ගෙනයාම සහ පැනීම",
+    "commands": {
+      "h": "කර්සරය වමට ගෙනයන්න",
+      "j": "කර්සරය පහලට ගෙනයන්න",
+      "k": "කර්සරය ඉහළට ගෙනයන්න",
+      "l": "කර්සරය දකුණට ගෙනයන්න",
+      "gj": "කර්සරය පහළට ගෙනයන්න (බහු-පේළි පෙළක)",
+      "gk": "කර්සරය ඉහළට ගෙනයන්න (බහු-පේළි පෙළක)",
+      "w": "වදනක ආරම්භයක් පාසා ඉදිරියට යන්න ",
+      "W": "වදනක ආරම්භයක් පාසා ඉදිරියට යන්න (වදන් වලට විරාම ලකුණු තිබිය හැක)",
+      "e": "වදනක අවසානයක් පාසා ඉදිරියට යෑමට ",
+      "E": "වදනක අවසානයක් පාසා ඉදිරියට යෑමට (වදන් වලට විරාම ලකුණු තිබිය හැක)",
+      "b": "වදනක ආරම්භයක් පාසා ආපසු හැරීම",
+      "B": "වදනක ආරම්භයක් පාසා ආපසු හැරීම (වදන් වලට විරාම ලකුණු තිබිය හැක)",
+      "ge": "වදනක අවසානය කරා ආපසු හැරෙන්න",
+      "gE": "වදනක අවසානය කරා ආපසු හැරෙන්න (වදන් වලට විරාම ලකුණු තිබිය හැක)",
+      "H": "තිරයේ ඉහළට යන්න",
+      "M": "තිරයේ මැදට යන්න",
+      "L": "තිරයේ පහළට යන්න",
+      "zero": "පේළියේ ආරම්භයට පනින්න",
+      "caret": "පේළියේ පළමු හිස් නොවන අනුලකුණ වෙත පනින්න",
+      "dollar": "පේළියේ අවසානය දක්වා පැනීම",
+      "g_": "පේළියේ අන්තිම හිස් නොවන අනුලකුණ වෙත පනින්න",
+      "gg": "ලේඛනයේ පළමු පේළිය වෙත පනින්න",
+      "G": "ලේඛනයේ අවසන් පේළිය වෙත පනින්න",
+      "fiveG": "පස් වැනි පේළිය වෙත පනින්න",
+      "gd": "දේශීය ප්‍රකාශනය (local declaration) වෙත යන්න",
+      "gD": "ගෝලීය ප්‍රකාශනය (global declaration) වෙත යන්න",
+      "fx": "x අනුලකුණේ ඊලඟ අවස්ථාව වෙත පැනීම",
+      "tx": "x අනුලකුණේ ඊලඟ අවස්ථාවට පෙර පනින්න",
+      "Fx": "x අනුලකුණේ පෙර අවස්ථාවට පනින්න",
+      "Tx": "පෙර x අනුලකුණට පසුව ඇති අනුලකුණ වෙත පනින්න",
+      "semicolon": "පෙර f, t, F හෝ T විධාන නැවත වරක් කරන්න",
+      "comma": "පෙර f, t, F හෝ T චලනය ප්‍රතිවිරුද්ධ දිශාවට නැවත කරන්න",
+      "closeCurlyBrace": "ඊළඟ ඡේදයට යන්න (හෝ ක්රියාත්මක කිරීම / බ්ලොක්, කේත සංස්කරණය කරන විට)",
+      "openCurlyBrace": "පෙර ඡේදයට පෙරාතුව (හෝ ක්රියාත්මක කිරීම / අවහිර කිරීම, කේත සංස්කරණය කිරීමේදී)",
+      "centerCursor": "කර්සරය තිරය මත කේන්ද්රීය පිහිටුවීම",
+      "topCursor": "කර්සරය තිරයේ ඉහළටම රැගෙන යන්න",
+      "bottomCursor": "කර්සරය තිරයේ පහළටම රැගෙන යන්න",
+      "CtrlPluse": "තිරය එක් පේළියක් පහළට ගෙනයන්න (කර්සරය නොසෙල්වී)",
+      "CtrlPlusy": "තිරය එක් පේළියක් ඉහළට ගෙනයන්න (කර්සරය නොසෙල්වී)",
+      "CtrlPlusb": "එක් පූර්ණ තිරයක් ආපසු යන්න",
+      "CtrlPlusf": "එක් පූර්ණ තිරයක් ඉදිරියට ගෙනයයි",
+      "CtrlPlusu": "තිරයෙන් භාගයක් ඉහළට යන්න",
+      "CtrlPlusd": "තිරයෙන් භාගයක් පහළට යන්න",
+      "percent": "ගැළපුම් අනුලකුණ වෙත මාරු කරන්න (පෙරනිමි ආධාරක යුවල: '()', '{}', '[]' - භාවිතා කරන්න) වැඩි විස්තර සඳහා <code>:h matchpairs</code>"
+    },
+    "tip": "බොහෝ කර්සර චලන විධානවලට පෙර සංඛ්‍යාවක් යොදා චලනය නැවත කළ හැක. උදාහරණයක් ලෙස <kbd>4j</kbd> කර්සරය පේළි හතරක් පහළට ගෙන යන අතර <kbd>4G</kbd> හතරවන පේළියට යයි."
+  },
+  "insertMode": {
+    "title": "ඇතුළත් කරන්න - පෙළ ඇතුළත් කරන්න",
+    "commands": {
+      "i": "කර්සරයට පෙර ඇතුල් කරන්න",
+      "I": "පේළිය ආරම්භයේදී ඇතුල් කරන්න",
+      "a": "කර්සරයට පසු ඇතුල් කරන්න (එකතු කරන්න)",
+      "A": "පේළිය අවසානයේ ඇතුල් කරන්න (එකතු කරන්න)",
+      "o": "nawa පේළිය (විවෘත කරන්න) වර්තමාන පේළිය පහළින් නව පේළිය",
+      "O": "වර්තමාන පේළිය ඉහලින් නව පේළිය (විවෘත කරන්න)",
+      "ea": "වදන අවසානයේ එක් කරන්න",
+      "ctrlPlush": "Insert Mode එකේදී cursor එකට පෙර ඇති character එක මකා දමන්න",
+      "ctrlPlusw": "Insert Mode එකේදී cursor එකට පෙර ඇති word එක මකා දමන්න",
+      "ctrlPlusj": "Insert Mode එකේදී නව line එකක් ආරම්භ කරන්න",
+      "ctrlPlust": "Insert Mode එකේදී line එක එක් shiftwidth ප්‍රමාණයකින් indent (දකුණට) කරන්න",
+      "ctrlPlusd": "Insert Mode එකේදී line එක එක් shiftwidth ප්‍රමාණයකින් de-indent (වමට) කරන්න",
+      "ctrlPlusn": "Insert Mode එකේදී cursor එකට පෙර ඊළඟ match එක insert (auto-complete) කරන්න",
+      "ctrlPlusp": "Insert Mode එකේදී cursor එකට පෙර, කලින් match එක insert (auto-complete) කරන්න",
+      "ctrlPlusrx": "register x හි අන්තර්ගතය insert කරන්න",
+      "ctrlPlusox": "එක් normal-mode command එකක් (x) ලබා දීම සඳහා තාවකාලිකව normal mode වෙත පිවිසෙන්න",
+      "Esc": "ඇතුල් කිරීමේ ප්‍රකාරයෙන් (Insert Mode) පිටවන්න"
+    }
+  },
+  "editing": {
+    "title": "සංස්කරණය කිරීම",
+    "commands": {
+      "r": "කර්සරය ට යටින් ඇති අනුලකුණ වෙන එකක් මගින් ප්‍රතිස්ථාපනය ",
+      "R": "<kbd>ESC</kbd> ප්‍රෙස් කරන තුරු character එකකට වඩා වැඩි ප්‍රමාණයක් replace කරන්න",
+      "J": "පහළ පේළිය වත්මන් එකට සම්බන්ධ කරන්න",
+      "gJ": "පහළ පේළිය වත්මන් එකට සම්බන්ධ කරන්න (හිස්තැනක් නොමැතිව)",
+      "gwip": "ඡේදය පුනරුච්චාරණය කරන්න",
+      "gTilde": "motion එක දක්වා case එක switch කරන්න (Uppercase/Lowercase මාරු කරන්න)",
+      "gu": "motion එක දක්වා lowercase වලට change කරන්න",
+      "gU": "motion එක දක්වා uppercase වලට change කරන්න",
+      "cc": "සම්පූර්ණ පේළිය මුල සිටම වෙනස් කරන්න",
+      "cDollar": "පේළිය අවසානය වෙනස් කරන්න (ප්‍රතිස්ථාපනය  කරන්න)",
+      "ciw": "සම්පූර්ණ වදන වෙනස් කරන්න",
+      "cw": "වදන අවසානය දක්වා වෙනස් කරන්න (ප්‍රතිස්ථාපනය  කරන්න)",
+      "s": "අනුලකුණක් මකා දමන්න (ප්‍රතිස්ථාපනය  කරන්න).  ",
+      "S": "සම්පූර්ණ පේළිය ආරම්භයේ සිට වෙනස් කරන්න (cc)",
+      "xp": "අනුලකුණ දෙකක් හුවමාරුව (මකා ආපසු ඇලවීම)",
+      "u": "අවලංගු කරන්න",
+      "U": "අන්තිමට change කරපු line එක restore (undo) කරන්න",
+      "CtrlPlusr": "අවසානට අවලංගු කරන ලද විධානය (u) නැවතත් කරන්න (r)",
+      "dot": "අවසාන විධානය නැවත වරක් ක්රියාත්මක කරන්න"
+    }
+  },
+  "markingText": {
+    "title": "පේළි ලකුණු කිරීම (දෘශ්‍ය ප්‍රකාරය – Visual Mode)",
+    "commands": {
+      "v": "දෘශ්‍ය ප්‍රකාරය ආරම්භ කරන්න, පේළි ලකුණු කරන්න, විධානය ක්රියාත්මක කරන්න (y පිටපත් කරන්න) ",
+      "V": "දෘශ්‍ය ප්‍රකාරයෙන් පේළි ආරම්භ කරන්න",
+      "o": "ලකුණෙහි අනෙක් කෙළවරට පනින්න",
+      "CtrlPlusv": "බ්ලොක් සඳහා දෘශ්‍ය ප්‍රකාරය ආරම්භ කරන්න",
+      "O": "බ්ලොක් එකේ අනෙක් කෙළවරට පනින්න",
+      "aw": "වදන ලකුණු කරන්න",
+      "ab": "බ්ලොක් ()",
+      "aB": "බ්ලොක් {}",
+      "at": "බ්ලොක් <>",
+      "ib": "ඇතුළත බ්ලොක් ()",
+      "iB": "ඇතුළත බ්ලොක් {}",
+      "it": "inner block with <> tags",
+      "Esc": "දෘශ්‍ය ප්‍රකාරයෙන් පිටවීම"
+    },
+    "tip1": "<kbd>b</kbd> හෝ <kbd>B</kbd> වෙනුවට පිළිවෙලින් <kbd>(</kbd> හෝ <kbd>{</kbd> වුවද භාවිතා කළ හැක."
+  },
+  "visualCommands": {
+    "title": "දෘශ්‍ය ප්‍රකාරයේ විධාන (Visual Mode Commands)",
+    "commands": {
+      "greaterThan": "පෙළ දකුණට ගෙන යන්න",
+      "lessThan": "පෙළ වමට ගෙන යන්න",
+      "y": "තෝරාගත් පෙළ පිටපත් කරන්න",
+      "d": "තෝරාගත් පෙළ මකන්න",
+      "tilde": "මහකුරු / කුඩා අකුරු හුවමාරුව",
+      "u": "marked text එක lowercase වලට change කරන්න",
+      "U": "marked text එක uppercase වලට change කරන්න"
+    }
+  },
+  "registers": {
+    "title": "රෙජිස්ටර්",
+    "commands": {
+      "show": "රෙජිස්ටර් අන්තර්ගතය පෙන්වන්න",
+      "pasteRegisterX": "රෙජිස්ටර් අන්තර්ගතය ආදේශ කරන්න",
+      "yankIntoRegisterX": "රෙජිස්ටරයට පිටපත් කරන්න",
+      "quotePlusy": "system clipboard register එකට yank කරන්න",
+      "quotePlusp": "ystem clipboard register එකෙන් paste කරන්න"
+    },
+    "tip1": "ටයිප් රෙජිස්ටර් ~/.viminfo තුල ගබඩා කර ඇත, නැවතත් නැවතත් Vim සමග අලුතෙන් ආරම්භ වේ.",
+    "tip2": {
+      "0": "last yank",
+      "title": "Special registers:",
+      "quote": "unnamed register, last delete or yank",
+      "percent": "current file name",
+      "hashtag": "alternate file name",
+      "asterisk": "clipboard contents (X11 primary)",
+      "plus": "clipboard contents (X11 clipboard)",
+      "slash": "last search pattern",
+      "colon": "last command-line",
+      "dot": "last inserted text",
+      "minus": "last small (less than a line) delete",
+      "equal": "expression register",
+      "underscore": "black hole register"
+    }
+  },
+  "marks": {
+    "title": "සලකුණු කිරීම",
+    "commands": {
+      "list": "සලකුණු ලැයිස්තුව",
+      "currentPositionA": "මෙම ස්ථානය a යනුවෙන් සලකුණු කරන්න",
+      "jumpPositionA": "a සලකුණු වෙත යන්න",
+      "yankToMarkA": "a සලකුණ යෙදු ස්ථානයට පිටපත් කරන්න",
+      "backtick0": "Vim එකෙන් අවසන් වරට exit වූ position එක වෙත යන්න",
+      "backtickQuote": "මෙම file එක අවසන් වරට edit කළ position එක වෙත යන්න",
+      "backtickDot": "මෙම file එකේ අවසන් change එක සිදු කළ position එක වෙත යන්න",
+      "backtickBacktick": "අවසන් jump එකට පෙර තිබූ position එක වෙත යන්න",
+      "colonjumps": "jumps ලැයිස්තුව (list of jumps)",
+      "ctrlPlusi": "jump list එකේ newer position එක වෙත යන්න",
+      "ctrlPluso": "jump list එකේ older position එක වෙත යන්න",
+      "colonchanges": "changes ලැයිස්තුව (list of changes)",
+      "gcomma": "change list එකේ newer position එක වෙත යන්න",
+      "gsemicolon": "change list එකේ older position එක වෙත යන්න",
+      "ctrlPlusCloseSquare": "cursor එක යට ඇති tag එක වෙත jump කරන්න"
+    },
+    "tip1": "mark එකක් වෙත jump කිරීම සඳහා backtick එකක් (<kbd>`</kbd>) හෝ apostrophe එකක් (<kbd>'</kbd>) භාවිතා කළ හැක. apostrophe එකක් භාවිතා කිරීමෙන් mark එක ඇති line එකේ ආරම්භය (first non-blank) වෙත jump කරයි.",
+    "tip": ""
+  },
+  "macros": {
+    "title": "මැක්රෝස්",
+    "commands": {
+      "recordA": "a මැක්රෝව පටිගත කිරීම ආරම්භය",
+      "stopRecording": "මැක්රෝව පටිගත කිරීම නතර කරන්න",
+      "runA": "මැක්රෝව a නැවත ධාවනය ආරම්භය",
+      "rerun": "අවසන් මැක්රෝව යලි ධාවනය"
+    }
+  },
+  "global": {
+    "title": "පොදු",
+    "commands": {
+      "helpForKeyword": "විධානය සඳහා උපකාරය විවෘත කරන්න",
+      "saveAsFile": "ගොනුව ලෙස සුරකින්න",
+      "closePane": "වත්මන් කවුළුව වසන්න",
+      "K": "කර්සරය යට ඇති වදනට අදාල උපකාරය විවෘත කරන්න ",
+      "colonTerminal": "open a terminal window",
+      "openFile": "ගොනුව සුරකින්න"
+    },
+    "tip1": "පළමු Vim commands ඉගෙන ගැනීමට terminal එකෙහි <kbd>vimtutor</kbd> run කරන්න."
+  },
+  "cutAndPaste": {
+    "title": "පිටපත් කිරීම, කැපීම සහ ඇලවීම",
+    "commands": {
+      "yy": "පිටපත් කරන්න",
+      "twoyy": "පේළි 2 ක් පිටපත් කරන්න",
+      "yw": "කර්සරය යටින් ඇති වදන පිටපත් කරන්න.",
+      "yiw": "වදන පිටපත් කරන්න",
+      "yaw": "කර්සරය යට වදන පෙර හෝ පසුව පිටපත් කරන්න",
+      "yDollar": "පේළියේ අවසානය දක්වා පිටපත් කරන්න",
+      "p": "කර්සරයට පසු ඇමිණුම් පිටපත් කරගත් පේළි අලවන්න",
+      "P": "කර්සරයට පසු ඇමිණුම් පිටපත් කරගත් පේළි අලවන්න",
+      "gp": "clipboard එක cursor එකට පසුව put (paste) කර, cursor එක නව text එකට පසුව තබන්න",
+      "gP": "cursor එකට පෙර put (paste) කර, cursor එක නව text එකට පසුව තබන්න",
+      "dd": "වත්මන් පේළිය මකන්න (කපන්න)",
+      "twodd": "පේළි 2 ක් (වත්මන් හා පහත) මකන්න (කැපීම)",
+      "dw": "ඊළඟ වදන ය දක්වා කර්සරය යට අක්ෂර මකා දැමීම (කැපීම)",
+      "diw": "වදන මකන්න (කැපීම)",
+      "daw": "කර්සරය යටින් ඇති වදන ය සහ මකා දැමීම පෙර හෝ පසුව (අවහිර කිරීම්) අවකාශය",
+      "dDollar": "පේළි අවසානය දක්වා මකන්න (කැපීම)",
+      "x": "අක්ෂර ඉවත් කරන්න (කැපීම)",
+      "threeToFiveD": "3 සිට 5 දක්වා ඇති lines delete කරන්න",
+      "gPatternD": "pattern එක අඩංගු සියලුම lines delete කරන්න",
+      "gNotPatternD": "pattern එක අඩංගු නොවන සියලුම lines delete කරන්න"
+    },
+    "tip1": {
+      "title": "Range එක specify කිරීම සඳහා ඔබට පහත characters ද භාවිතා කළ හැක:",
+      "commands": {
+        "dotCommaDollarD": "වත්මන් line එකේ සිට file එකේ අවසානය දක්වා",
+        "dotCommaOneD": "වත්මන් line එකේ සිට file එකේ ආරම්භය දක්වා",
+        "tenCommaOneD": "10 වන line එකේ සිට file එකේ ආරම්භය දක්වා"
+      }
+    }
+  },
+  "indentText": {
+    "title": "Text indent කරන්න",
+    "commands": {
+      "greaterThanGreaterThan": "line එක එක් shiftwidth ප්‍රමාණයකින් indent (දකුණට) කරන්න",
+      "lessThanLessThan": "line එක එක් shiftwidth ප්‍රමාණයකින් de-indent (වමට) කරන්න",
+      "greaterThanPercent": "() හෝ {} අඩංගු block එකක් indent කරන්න (cursor එක brace එක මත තබා)",
+      "greaterThanib": "() අඩංගු inner block එක indent කරන්න",
+      "greaterThanat": "<> tags අඩංගු block එකක් indent කරන්න",
+      "3==": "lines 3ක් නැවත re-indent කරන්න",
+      "=Percent": "() හෝ {} අඩංගු block එකක් නැවත re-indent කරන්න (cursor එක brace එක මත තබා)",
+      "=iB": "{} අඩංගු inner block එක නැවත re-indent කරන්න",
+      "gg=G": "මුළු buffer එකම නැවත re-indent කරන්න",
+      "closeSquarep": "paste කර වත්මන් line එකට අනුව indent එක adjust කරන්න",
+      "lessThanPercent": "() හෝ {} අඩංගු block එකක් de-indent කරන්න (cursor එක brace එක මත තබා)"
+    }
+  },
+  "exiting": {
+    "title": "සුරකින්න සහ පිටවීම",
+    "commands": {
+      "colonw": "ගොනුව ලියන්න, නමුත් වසා නොගන්න",
+      "colonwsudo": "වර්තමාන ගොනුව sudo සමග ලියන්න ",
+      "colonwq": "ගොනුව ලියන්න සහ වසන්න",
+      "colonx": "ගොනුව ලියන්න සහ වසන්න",
+      "colonq": "ගොනුවේ වසන්න ( සුරකිය යුතු යුතු වෙනස්කම් ඇතිනම් මෙම විධානය අනතුරු අඟවයි)",
+      "colonqbang": "ගොනුවේ වසන්න සහ වෙනස්කිරීම් ඉවත් කරන්න",
+      "colonwqa": "සියලු ටැබ් සුරකින්න සහ වසා දමන්න"
+    }
+  },
+  "searchAndReplace": {
+    "title": "සෙවීම සහ ප්‍රතිස්ථාපනය ",
+    "commands": {
+      "forwardSlashPattern": "රටාව (ඉදිරියට) සොයන්න",
+      "questionMarkPattern": "රටාව (පසුපසට) සොයන්න",
+      "backslashVpattern": "අකුරු නොවන අනුලකුණු සහිත රටා :  අකුරු නොවන අකුරු අකුරු සංකේත ලෙස අර්ථ දැක්විය හැකිය (විශේෂ කිරීමක් නොමැති සෙවීමකට)",
+      "n": "නැවත සෙවීම (එකම දිශාව)",
+      "N": "නැවත සෙවීම (ප්‍රතිවිරුද්ධ දිශාව)",
+      "colonPercentForwardSlashOldForwardSlashNewForwardSlashg": "සම්පූර්ණ ලේඛනයේ යෙදෙන අවස්ථා ප්‍රතිස්ථාපනය කරන්න",
+      "colonPercentForwardSlashOldForwardSlashNewForwardSlashgc": "සම්පූර්ණ ලේඛනයේ යෙදෙන අවස්ථා ප්‍රතිස්ථාපනය කරන්න, ස්ථිර කිරීම",
+      "colonnoh": "සෙවුම් ප්‍රතිපල වලින් සියලු ලකුණු ඉවත් කරන්න"
+    }
+  },
+  "searchMultipleFiles": {
+    "title": "ගොනු කිහිපයක් තුල සෙවීම",
+    "commands": {
+      "colonvimgrep": "ගොනු කිහිපයක් තුල සෙවීම",
+      "coloncn": "රටාවේ ඊළඟ යෙදුමට (ඉදිරියට) යන්න",
+      "coloncp": "රටාවේ ඊළඟ යෙදුමට (පසුපසට) යන්න",
+      "coloncopen": "රටාවේ සියලු යෙදීම් ලැයිස්තුව සහිත කවුළුව විවෘත කරන්න",
+      "coloncclose": "quickfix window එක close කරන්න"
+    }
+  },
+  "workingWithMultipleFiles": {
+    "title": "ගොනු කිහිපයක් සමඟ වැඩ කිරීම",
+    "commands": {
+      "colone": "නව බෆරයක ගොනුවක් සංස්කරණය කරන්න",
+      "colonbnext": "ඊළඟ බෆරය වෙත යන්න",
+      "colonbprev": "පෙර බෆරය වෙත යන්න",
+      "colonls": "සියලු විවෘත බෆර් ලැයිස්තුගත කරන්න",
+      "colonbd": "බෆරයක් මකන්න (ගොනුව වසා දමන්න)",
+      "colonbnumber": "# මගින් buffer එකක් වෙත යන්න",
+      "colonbfile": "file එක මගින් buffer එකක් වෙත යන්න",
+      "colonsp": "නව බෆර් සහ ද්විත්ව කවුළුවක ගොනුව විවෘත කරන්න",
+      "colonvsp": "නව බෆරයක ගොනුවක් විවෘත කර සිරස් වින්යාස සහිත කවුළුවක විවෘත කරන්න",
+      "colonvertba": "සියලුම buffers, vertical windows ලෙස edit කරන්න",
+      "colontabba": "සියලුම buffers, tabs ලෙස edit කරන්න",
+      "ctrlPlusws": "කවුළුව භේදනය (තිරස් භේදය)",
+      "ctrlPluswv": "කවුළුව භේදනය (සිරස් භේදය)",
+      "ctrlPlusww": " ඊළඟ කවුළුව වෙත යන්න ",
+      "ctrlPluswq": "කවුළුව වසන්න",
+      "ctrlPluswx": "වත්මන් window එක ඊළඟ window එක සමඟ exchange කරන්න",
+      "ctrlPlusw=": "සියලුම windows වල height සහ width එක සමාන කරන්න",
+      "ctrlPluswh": "වම් කවුළුව වෙත කර්සරය ගෙනයාම (සිරස් භේදය)",
+      "ctrlPluswl": "දකුණු කවුළුව වෙත කර්සරය ගෙනයාම (සිරස් භේදය)",
+      "ctrlPluswj": "පහත දැක්වෙන කවුළුව කර්සරය ගෙනයාම (තිරස් භේදය)",
+      "ctrlPluswk": "ඉහළ කවුළුව වෙත ගෙන යාම (තිරස් භේදය)",
+      "ctrlPluswH": "වත්මන් window එක වම් කෙළවරටම ගෙන ගොස් full height කරන්න (leftmost vertical window)",
+      "ctrlPluswL": "වත්මන් window එක දකුණු කෙළවරටම ගෙන ගොස් full height කරන්න (rightmost vertical window)",
+      "ctrlPluswJ": "වත්මන් window එක පහළටම ගෙන ගොස් full width කරන්න (bottommost horizontal window)",
+      "ctrlPluswK": "වත්මන් window එක ඉහළටම ගෙන ගොස් full width කරන්න (topmost horizontal window)"
+    }
+  },
+  "tabs": {
+    "title": "ටැබ්",
+    "commands": {
+      "colonTabNew": "නව ටැබයක ලිපිගොනුව විවෘත කරන්න",
+      "ctrlPluswT": "වත්මන් කැඩී කවුළුව ටැබ් එකට ගෙනයාම",
+      "gt": "ඊළඟ ටැබයට මාරු වන්න",
+      "gT": "පෙර ටැබයට මාරුවීම",
+      "hashgt": "# වන ටැබයට මාරුවීම",
+      "colontabmove": "වත්මන් ටැබ් # වන ස්ථානයට (දර්ශකය 0  සිට)",
+      "colontabc": "වත්මන් ටැබය සහ එහි සියළු කවුළු වසා දමන්න",
+      "colontabo": "වත්මන් ටැබය හැර සියලු ටැබ් වසා දමන්න",
+      "colontabdo": "සියලු ටැබ් මත <code>විධානය</code> ක්‍රියාත්මක කරන්න (උ.දා. <code>:tabdo q</code> - විවෘත කළ සියලු ටැබ් වසා දමයි)"
+    }
+  },
+  "diff": {
+    "title": "Diff",
+    "commands": {
+      "zf": "motion එක දක්වා manually fold එකක් define කරන්න",
+      "zd": "cursor එක යට ඇති fold එක delete කරන්න",
+      "za": "cursor එක යට ඇති fold එක toggle (open/close) කරන්න",
+      "zo": "cursor එක යට ඇති fold එක open කරන්න",
+      "zc": "cursor එක යට ඇති fold එක close කරන්න",
+      "zr": "සියලුම folds එක් level එකකින් reduce (open) කරන්න",
+      "zm": "සියලුම folds එක් level එකකින් fold more (close) කරන්න",
+      "zi": "folding functionality එක toggle කරන්න",
+      "closeSquarec": "ඊළඟ change එකේ ආරම්භය වෙත jump කරන්න",
+      "openSquarec": "පෙර change එකේ ආරම්භය වෙත jump කරන්න",
+      "do": "difference එක ලබා ගන්න (other buffer එකෙන්)",
+      "dp": "difference එක දමන්න (other buffer එකට)",
+      "colonDiffthis": "වත්මන් window එක diff එකේ කොටසක් කරන්න",
+      "colonDiffupdate": "differences update කරන්න",
+      "colonDiffoff": "වත්මන් window එක සඳහා diff mode එක switch off කරන්න"
+    },
+    "tip1": "folding සඳහා වන commands (<kbd>za</kbd> වැනි) ක්‍රියාත්මක වන්නේ එක් level එකක් සඳහා පමණි. සියලුම levels සඳහා ක්‍රියාත්මක කිරීමට uppercase letters (<kbd>zA</kbd> වැනි) භාවිතා කරන්න.",
+    "tip2": "files වල differences බලා ගැනීමට, terminal එකෙහි <kbd>vimdiff</kbd> run කිරීම මගින් සෘජුවම Vim එක diff mode එකෙන් start කළ හැක. මෙය <kbd>git difftool</kbd> එක ලෙස වුවද set කළ හැක."
+  },
+  "words": {
+    "keyword": "විධානය",
+    "file": "ගොනුව",
+    "movement": "කර්සරය එහා මෙහා ගෙනයාම සහ පැනීම",
+    "tip": "ඉඟිය"
+  },
+  "languages": {
+    "title": "වෙනත් භාෂා"
+  },
+  "footer": "ප්‍රභව කේතය මෙතනින්",
+  "layout": "page",
+  "permalink": "/lang/si_lk/"
+}

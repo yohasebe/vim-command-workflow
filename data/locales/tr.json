@@ -1,0 +1,363 @@
+{
+  "title": "Türkçe",
+  "lang": "tr",
+  "lang_tag": "tr",
+  "cursorMovement": {
+    "title": "İmleç hareketleri",
+    "commands": {
+      "h": "imleci sola kaydır",
+      "j": "imleci aşağı kaydır",
+      "k": "imleci yukarı kaydır",
+      "l": "imleci sağa kaydır",
+      "gj": "imleci aşağı kaydır (çok satırlı metin)",
+      "gk": "imleci yukarı kaydır (çok satırlı meting)",
+      "w": "bir sonraki kelimenin başlangıcına atla",
+      "W": "bir sonraki kelimenin başlangıcına atla (kelime noktalama işareti içerebilir)",
+      "e": "bir sonraki kelimenin sonuna atla",
+      "E": "bir sonraki kelimenin sonuna atla (kelime noktalama işareti içerebilir)",
+      "b": "bir önceki kelimenin başlangıcına atla",
+      "B": "bir önceki kelimenin başlangıcına atla (kelime noktalama işareti içerebilir)",
+      "ge": "bir önceki kelimenin sonuna atla",
+      "gE": "bir önceki kelimenin sonuna atla (kelime noktalama işareti içerebilir)",
+      "H": "ekranın en üstüne kaydır",
+      "o": "diğer işaretlenmiş alanın sonuna gider",
+      "M": "ekranın ortasına kaydır",
+      "L": "ekranın en altına kaydır",
+      "zero": "satır başına atla",
+      "caret": "satır üzerindeki ilk boşluk olmayan karaktere atla",
+      "dollar": "satır sonuna atla",
+      "g_": "satırın boş olmayan son karakterine atla",
+      "gg": "dokümanın ilk satırına git",
+      "G": "dokümanın son satırına git",
+      "fiveG": "5. satıra git",
+      "gd": "lokal deklarasyona git",
+      "gD": "global deklarasyona git",
+      "fx": "sonraki x karakter konumuna atla",
+      "tx": "sonraki x karakter konumunun yanına atla",
+      "Fx": "önceki x karakter konumuna atla",
+      "Tx": "önceki x karakter konumunun yanına atla",
+      "semicolon": "f, t, F veya T hareketlerini tekrar et",
+      "comma": "f, t, F veya T hareketlerini geriye doğru tekrar et",
+      "closeCurlyBrace": "sonraki paragrafa atla (veya fonksiyon/blok, kod yazarken)",
+      "openCurlyBrace": "önceki paragrafa atla (veya fonksiyon/blok, kod yazarken)",
+      "centerCursor": "imleci ekranda ortala",
+      "topCursor": "imleci ekranın üstüne konumlandır",
+      "bottomCursor": "imleci ekranın altına konumlandır",
+      "CtrlPluse": "ekranı bir satır aşağı kaydır (imleci hareket ettirmeden)",
+      "CtrlPlusy": "ekranı bir satır yukarı kaydır (imleci hareket ettirmeden)",
+      "CtrlPlusb": "tam ekran geri kaydır",
+      "CtrlPlusf": "tam ekran ileri kaydır",
+      "CtrlPlusu": "yarım ekran geri kaydır",
+      "CtrlPlusd": "yarım ekran ileri kaydır",
+      "percent": "eşleşen karakterlere kaydır (varsayılan çiftler: '()', '{}', '[]' - daha fazla bilgi için <code>:h matchpairs</code> komutunu kullan)"
+    },
+    "tip": "İmleç hareketleri komutlarından önce verilen sayı kadar komut çalıştırılır. Örneğin, <kbd>4j</kbd> 4 satır aşağıya gider."
+  },
+  "insertMode": {
+    "title": "Ekleme modu - yazma/ekleme modu",
+    "commands": {
+      "i": "imleçden önce ekler",
+      "I": "satır başına ekler",
+      "a": "imleç sonrasına ekler",
+      "A": "satır sonuna ekler",
+      "o": "şu anki satırın altına yeni satır ekler ekler",
+      "O": "şu anki satırın üstüne yeni satır ekler ekler",
+      "ea": "kelimenin sonuna ekler",
+      "ctrlPlush": "ekleme modunda imleçden önceki karakteri siler",
+      "ctrlPlusw": "ekleme modunda imleçden önceki kelimeyi siler",
+      "ctrlPlusj": "ekleme modunda yeni bir satır ekler",
+      "ctrlPlust": "ekleme modunda sağa doğru yeni bir girinti ekler",
+      "ctrlPlusd": "ekleme modunda bir girinti siler",
+      "ctrlPlusn": "insert (auto-complete) next match before the cursor during insert mode",
+      "ctrlPlusp": "insert (auto-complete) previous match before the cursor during insert mode",
+      "ctrlPlusrx": "insert the contents of register x",
+      "ctrlPlusox": "Temporarily enter normal mode to issue one normal-mode command x.",
+      "Esc": "ekleme modundan çıkar"
+    }
+  },
+  "editing": {
+    "title": "Düzenleme",
+    "commands": {
+      "r": "tek karakterin yerine koyar",
+      "R": "<kbd>ESC</kbd> basılana kadar birden fazla karakter değiştir",
+      "J": "şu anki satırın altına ekler",
+      "gJ": "aşağıdaki satır ile şu anki satırı aralarında boşluk olmadan ekle",
+      "gwip": "reflow paragraph",
+      "gTilde": "switch case up to motion",
+      "gu": "change to lowercase up to motion",
+      "gU": "change to uppercase up to motion",
+      "cc": "tüm satırı değiştirir (yerine koyar)",
+      "cDollar": "satır sonuna kadar değiştirir (yerine koyar)",
+      "ciw": "kelimenin tamamını değiştir",
+      "cw": "kelimenin sonuna kadar değiştirir (yerine koyar)",
+      "s": "karakteri siler ve metin ile değiştirir",
+      "S": "satırı siler ve metin ile değiştirir (cc komutu ile aynı)",
+      "xp": "iki harfi transpoze eder (sil ve yapıştır)",
+      "u": "geri al",
+      "U": "em son güncellenmiş satırı geri al",
+      "CtrlPlusr": "ileri al",
+      "dot": "son komutu tekrarla"
+    }
+  },
+  "markingText": {
+    "title": "Metin işaretleme (görsel mod)",
+    "commands": {
+      "v": "görsel modu başlat, satırları işaretle, bir komut gir (y-yank gibi)",
+      "V": "görsel modu tüm satırı işaretleyerek başlatır",
+      "o": "diğer işaretlenmiş alanın sonuna gider",
+      "CtrlPlusv": "görsel blok moduna başlar",
+      "O": "bloğun diğer köşesine gider",
+      "aw": "kelimeyi işaretle",
+      "ab": "() olan bloğu seç",
+      "aB": "{} olan bloğu seç",
+      "at": "<> etiketli olan bloğu seç",
+      "ib": "() içerisini bloklar",
+      "iB": "{} içerisini bloklar",
+      "it": "<> etiketli iç bloğu seç",
+      "Esc": "görsel moddan çık"
+    },
+    "tip1": "Instead of <kbd>b</kbd> or <kbd>B</kbd> one can also use <kbd>(</kbd> or <kbd>{</kbd> respectively."
+  },
+  "visualCommands": {
+    "title": "Görsel komutlar",
+    "commands": {
+      "greaterThan": "metni sağa kaydır",
+      "lessThan": "metni sola kaydır",
+      "y": "işaretlenmiş metni kopyala",
+      "d": "işaretlenmiş metni sil",
+      "tilde": "harfleri büyükse küçük, küçükse büyük yap",
+      "u": "işaretli yazıyı küçük harf yap",
+      "U": "işaretli yazıyı büyük harf yap"
+    }
+  },
+  "registers": {
+    "title": "Registerlar",
+    "commands": {
+      "show": "register içeriğini göster",
+      "pasteRegisterX": "register x'in içeriğini yapıştırır",
+      "yankIntoRegisterX": "register x içerisini kopyalar",
+      "quotePlusy": "sistem panosuna kopyala",
+      "quotePlusp": "sistem panoasundan yapistir"
+    },
+    "tip1": "Registerlar ~/.viminfo içerisinde depolanıyor ve vim'i yeniden başlattığınızda yüklenecektir",
+    "tip2": {
+      "0": "son kopyalanan",
+      "title": "Ozel registerlar:",
+      "quote": "isimsiz register, son silinmis veya kopyalanmis",
+      "percent": "gecerli dosya adi",
+      "hashtag": "alternatif dosya adi",
+      "asterisk": "sistem panosu icerikleri (X11 primary)",
+      "plus": "sistem panosu icerikleri (X11 clipboard)",
+      "slash": "son arama kalibi",
+      "colon": "son komut-satiri",
+      "dot": "son eklenen metin",
+      "minus": "last small (less than a line) delete",
+      "equal": "ifade registeri",
+      "underscore": "kara delik registeri"
+    }
+  },
+  "marks": {
+    "title": "İşaretler",
+    "commands": {
+      "list": "işaretleri listele",
+      "currentPositionA": "A işareti için konum belirle",
+      "jumpPositionA": "A işaretinin konumuna atla",
+      "yankToMarkA": "A işaretinin konumundaki yazıyı kopyala",
+      "backtick0": "Vim'den daha önce çıkılan konuma git",
+      "backtickQuote": "bu dosyayı en son düzenlediğiniz konuma gidin",
+      "backtickDot": "bu dosyadaki son değişikliğin konumuna git",
+      "backtickBacktick": "son atlamadan önceki konuma git",
+      "colonjumps": "ziplamalarin listesi",
+      "ctrlPlusi": "atlama listesinde daha yeni bir konuma git",
+      "ctrlPluso": "atlama listesinde eski konuma git",
+      "colonchanges": "degisiklik listesi",
+      "gcomma": "atlama listesinde yeni konuma git",
+      "gsemicolon": "atlama listesinde eski konuma git",
+      "ctrlPlusCloseSquare": "imlec uzerindeki tag'e git"
+    },
+    "tip1": "To jump to a mark you can either use a backtick (<kbd>`</kbd>) or an apostrophe (<kbd>'</kbd>). Using an apostrophe jumps to the beginning (first non-blank) of the line holding the mark.",
+    "tip": ""
+  },
+  "macros": {
+    "title": "Macros",
+    "commands": {
+      "recordA": "bir makro kaydet",
+      "stopRecording": "makro kaydetmeyi durdur",
+      "runA": "bir makro çalıştır",
+      "rerun": "son çalıştırılan makroyu yeniden çalıştır"
+    }
+  },
+  "global": {
+    "title": "Genel",
+    "commands": {
+      "helpForKeyword": "kelime için yardımı aç",
+      "saveAsFile": "dosyayı farklı kaydet",
+      "closePane": "bölümü kapat ",
+      "K": "imleç altındaki kelime için kılavuzu aç",
+      "colonTerminal": "terminal penceresi aç",
+      "openFile": "dosyayı aç"
+    },
+    "tip1": "Ilk Vim komutlarini ogrenmek icin <kbd>vimtutor</kbd> calistir"
+  },
+  "cutAndPaste": {
+    "title": "Kes ve yapıştır",
+    "commands": {
+      "yy": "tek satır kopyalar",
+      "twoyy": "2 satır kopyalar",
+      "yw": "kelime kopyalar",
+      "yiw": "imleç üzerindeki kelimeyi kopyala",
+      "yaw": "imlecin altındaki kelimeyi ve ondan sonraki veya önceki boşluğu kopyala",
+      "yDollar": "satır sonuna kadar kopyalar",
+      "p": "imleç sonrasına yapıştırır",
+      "P": "imleç öncesine yapıştırır",
+      "gp": "panoyu imleçten sonraya koy (yapıştır) ve imleci yeni metinden sonra bırak",
+      "gP": "imleçten önce (yapıştır) koy ve imleci yeni metinden sonra bırak",
+      "dd": "satırı (keser) siler",
+      "twodd": "2 satırı (keser) siler",
+      "dw": "kelime (keser) siler",
+      "diw": "imlecin altındaki kelimeyi sil (kes)",
+      "daw": "imlecin altındaki kelimeyi ve ondan sonraki veya önceki boşluğu sil (kes)",
+      "dDollar": "satır sonuna kadar (keser) siler",
+      "x": "karakter (keser) siler",
+      "threeToFiveD": "3'ten 5'e kadar olan satırları sil",
+      "gPatternD": "kalıbı içeren tüm satırları sil",
+      "gNotPatternD": "kalıbı içermeyen tüm satırları sil"
+    },
+    "tip1": {
+      "title": "Aralığı belirtmek için aşağıdaki karakterleri de kullanabilirsiniz:",
+      "commands": {
+        "dotCommaDollarD": "Geçerli satırdan dosyanın sonuna kadar",
+        "dotCommaOneD": "Geçerli satırdan dosyanın başına kadar",
+        "tenCommaOneD": "10. satırdan dosyanın başına kadar"
+      }
+    }
+  },
+  "indentText": {
+    "title": "Metni girintile",
+    "commands": {
+      "greaterThanGreaterThan": "girintile (sağa kaydır) satırı bir shiftwidth kadar",
+      "lessThanLessThan": "girintiyi azalt (sola kaydır) satırı bir shiftwidth kadar",
+      "greaterThanPercent": "() veya {} ile bir bloğu girintile (imleç parantezin üzerinde)",
+      "greaterThanib": "iç bloğu () ile girintile",
+      "greaterThanat": "<> etiketleriyle bir bloğu girintile",
+      "3==": "3 satırı yeniden girintile",
+      "=Percent": "() veya {} ile bir bloğu yeniden girintile (imleç parantezin üzerinde)",
+      "=iB": "iç bloğu {} ile yeniden girintile",
+      "gg=G": "tüm tamponu yeniden girintile",
+      "closeSquarep": "yapıştır ve girintiyi mevcut satıra göre ayarla",
+      "lessThanPercent": "() veya {} ile bir bloğun girintisini azalt (imleç parantezin üzerinde)"
+    }
+  },
+  "exiting": {
+    "title": "Çıkış",
+    "commands": {
+      "colonw": "dosyayı kaydet, ama kapatma",
+      "colonwsudo": "dosyayı sudo kullanarak kaydet",
+      "colonwq": "dosyayı kaydet ve kapat",
+      "colonx": "dosyayı kaydet ve kapat",
+      "colonq": "(kaydedilmemiş değişiklikler varsa hata ver) kapat",
+      "colonqbang": "kaydedilmemiş değişiklikleri at ve kapat",
+      "colonwqa": "tüm sekmelerde yaz (kaydet) ve çık"
+    }
+  },
+  "searchAndReplace": {
+    "title": "Ara ve değiştir",
+    "commands": {
+      "forwardSlashPattern": "kalıbı ara",
+      "questionMarkPattern": "geriye doğru kalıbı ara",
+      "backslashVpattern": "'çok sihirli' kalıp: alfanumerik olmayan karakterleri düzenli ifade (regex) sembolleri olarak yorumlar (kaçış karakteri gerekmez)",
+      "n": "aynı yönde aramaya devam et",
+      "N": "ters yönde aramaya devam et",
+      "colonPercentForwardSlashOldForwardSlashNewForwardSlashg": "dosya boyunca tüm eskileri yenileriyle değiştirir",
+      "colonPercentForwardSlashOldForwardSlashNewForwardSlashgc": "dosya boyunca tüm eskileri yenileriyle onaylayarak değiştirir",
+      "colonnoh": "eşleşen sonuçların vurgusunu kaldır"
+    }
+  },
+  "searchMultipleFiles": {
+    "title": "Birden fazla dosyada ara",
+    "commands": {
+      "colonvimgrep": "kalıbı birden fazla dosyada ara",
+      "coloncn": "sonraki eşleşmeye atla",
+      "coloncp": "önceki eşleşmeye atla",
+      "coloncopen": "eşleşmeleri bir pencerede göster",
+      "coloncclose": "close the quickfix window"
+    }
+  },
+  "workingWithMultipleFiles": {
+    "title": "Birden çok dosya ile çalışma",
+    "commands": {
+      "colone": "yeni tamponda dosyayı düzenle",
+      "colonbnext": "bir sonraki tampona geçer",
+      "colonbprev": "bir önceki tampona geçer",
+      "colonls": "tüm açık tamponları listeler",
+      "colonbd": "tamponu siler ve dosyayı kapatır",
+      "colonbnumber": "tampona numarasına göre git",
+      "colonbfile": "tampona dosya adına göre git",
+      "colonsp": "yeni tamponda dosya açar ve pencereyi böler",
+      "colonvsp": "yeni tamponda dosya açar ve dikey olarak pencereyi böler",
+      "colonvertba": "tüm tamponları dikey pencereler olarak düzenle",
+      "colontabba": "tüm tamponları sekmeler olarak düzenle",
+      "ctrlPlusws": "pencereyi böler",
+      "ctrlPluswv": "pencereyi dikey böler",
+      "ctrlPlusww": "pencereyi değiştirir",
+      "ctrlPluswq": "pencereyi kapatır",
+      "ctrlPluswx": "mevcut pencereyi bir sonraki ile değiştir",
+      "ctrlPlusw=": "tüm pencereleri eşit yükseklik ve genişlikte yap",
+      "ctrlPluswh": "imleci sol pencereye taşır (dikey bölme)",
+      "ctrlPluswl": "imleci sağ pencereye taşır (dikey bölme)",
+      "ctrlPluswj": "imleci aşağı pencereye taşır (yatay bölme)",
+      "ctrlPluswk": "imleci yukarı pencereye taşır (yatay bölme)",
+      "ctrlPluswH": "mevcut pencereyi en sola tam yükseklikte taşı (en sol dikey pencere)",
+      "ctrlPluswL": "mevcut pencereyi en sağa tam yükseklikte taşı (en sağ dikey pencere)",
+      "ctrlPluswJ": "mevcut pencereyi en alta tam genişlikte taşı (en alt yatay pencere)",
+      "ctrlPluswK": "mevcut pencereyi en üste tam genişlikte taşı (en üst yatay pencere)"
+    }
+  },
+  "tabs": {
+    "title": "Sekmeler",
+    "commands": {
+      "colonTabNew": "yeni sekmede dosya aç",
+      "ctrlPluswT": "kendi sekmeleri içerisinde şu anki bölünmüş pencereye geçer",
+      "gt": "bir sonraki sekmeye geçer",
+      "gT": "bir önceki sekmeye geçer",
+      "hashgt": "#. sekmeye geçer",
+      "colontabmove": "şu anki sekmeyi #. pozisyona taşır (sıralama 0'dan başlar)",
+      "colontabc": "şu anki sekmeyi ve tüm pencereleri kapat",
+      "colontabo": "şu anki sekme dışında hepsini kapat",
+      "colontabdo": "tüm sekmelerde <code>komut</code> çalıştır (örn. <code>:tabdo q</code> - açık tüm sekmeleri kapatır)"
+    }
+  },
+  "diff": {
+    "title": "Fark (Diff)",
+    "commands": {
+      "zf": "bir hareket kadar manuel olarak katlama tanımla",
+      "zd": "imleç altındaki katlamayı sil",
+      "za": "imleç altındaki katlamayı aç/kapat",
+      "zo": "imleç altındaki katlamayı aç",
+      "zc": "imleç altındaki katlamayı kapat",
+      "zr": "tüm katlamaları bir seviye aç",
+      "zm": "tüm katlamaları bir seviye kapat",
+      "zi": "katlama işlevini aç/kapat",
+      "closeSquarec": "bir sonraki değişikliğin başlangıcına atla",
+      "openSquarec": "bir önceki değişikliğin başlangıcına atla",
+      "do": "farkı al (diğer tampondan)",
+      "dp": "farkı ekle (diğer tampona)",
+      "colonDiffthis": "mevcut pencereyi fark moduna dahil et",
+      "colonDiffupdate": "farkları güncelle",
+      "colonDiffoff": "mevcut pencere için fark modunu kapat"
+    },
+    "tip1": "Katlama komutları (örn. <kbd>za</kbd>) yalnızca bir seviyede çalışır. Tüm seviyelerde çalıştırmak için büyük harf kullanın (örn. <kbd>zA</kbd>).",
+    "tip2": "Dosyalar arasındaki farkları görmek için Vim doğrudan fark modunda başlatılabilir. Bunun için terminalde <kbd>vimdiff</kbd> komutu çalıştırılabilir. Hatta bu komut <kbd>git difftool</kbd> olarak da ayarlanabilir."
+  },
+  "words": {
+    "keyword": "anahtar kelime",
+    "file": "dosya",
+    "movement": "hareket"
+  },
+  "languages": {
+    "title": "Diller"
+  },
+  "footer": "Kaynak koda bak",
+  "layout": "page",
+  "permalink": "/lang/tr/"
+}
