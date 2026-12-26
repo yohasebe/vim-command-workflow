@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" role="img" aria-labelledby="t d">
   <title id="t">What is typed in Vim</title>
   <desc id="d">C is typed after Esc and changes the text to the end of the line. For :e[dit] {file}, typing stops where the file name begins. In visual mode, aw is typed without Esc and extends the selection.</desc>
   <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 15px }
-    .m { font-family: ui-monospace, Menlo, Consolas, monospace }
-    .s { font-size: 12.5px; fill: #59636e }
-    .h { font-size: 13px; font-weight: 600; fill: #59636e }
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 19px }
+    .m { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px }
+    .s { font-size: 17px; fill: #59636e }
+    .h { font-size: 17px; font-weight: 600; fill: #59636e }
+    .b { font-weight: 600 }
     .c { text-anchor: middle }
     .w { fill: #ffffff }
     .key { fill: #f6f8fa; stroke: #afb8c1 }
@@ -13,40 +14,44 @@
     .sel { fill: #2b7a4b }
     .soft { fill: #cfe8d8 }
   </style>
-  <rect x="1" y="1" width="758" height="374" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
-  <text x="28" y="34" class="h">Selected command</text>
-  <text x="250" y="34" class="h">Keys typed</text>
-  <text x="456" y="34" class="h">Result in Vim</text>
-  <line x1="1" y1="50" x2="759" y2="50" class="line"/>
-
-  <text x="28" y="98" class="m" style="font-weight:600">C or c$</text>
-  <text x="28" y="120" class="s">Normal mode</text>
-  <rect x="250" y="82" width="46" height="32" rx="6" class="key"/><text x="273" y="103" class="c" style="font-size:13px">Esc</text>
-  <rect x="304" y="82" width="34" height="32" rx="6" class="key"/><text x="321" y="103" class="m c">C</text>
-  <text x="408" y="104" class="c" style="font-size:20px;fill:#59636e">→</text>
-  <rect x="456" y="66" width="280" height="76" rx="8" class="key"/>
-  <text x="472" y="93" class="m">hello </text><rect x="527" y="79" width="2" height="19" class="sel"/>
-  <text x="472" y="128" class="m s">-- INSERT --</text>
-  <line x1="24" y1="156" x2="736" y2="156" class="line"/>
-
-  <text x="28" y="204" class="m" style="font-weight:600">:e[dit] {file}</text>
-  <text x="28" y="226" class="s">With a part to fill in</text>
-  <rect x="250" y="188" width="46" height="32" rx="6" class="key"/><text x="273" y="209" class="c" style="font-size:13px">Esc</text>
-  <rect x="304" y="188" width="56" height="32" rx="6" class="key"/><text x="332" y="209" class="m c">:e␣</text>
-  <text x="408" y="210" class="c" style="font-size:20px;fill:#59636e">→</text>
-  <rect x="456" y="172" width="280" height="76" rx="8" class="key"/>
-  <text x="472" y="199" class="m">hello brave world</text>
-  <text x="472" y="234" class="m">:e</text><rect x="500" y="220" width="2" height="19" class="sel"/>
-  <text x="514" y="234" class="s">the file name is up to you</text>
-  <line x1="24" y1="262" x2="736" y2="262" class="line"/>
-
-  <text x="28" y="310" class="m" style="font-weight:600">aw</text>
-  <text x="28" y="332" class="s">Visual mode</text>
-  <rect x="250" y="294" width="46" height="32" rx="6" class="key"/><text x="273" y="315" class="m c">aw</text>
-  <text x="306" y="315" class="s">no Esc</text>
-  <text x="408" y="316" class="c" style="font-size:20px;fill:#59636e">→</text>
-  <rect x="456" y="278" width="280" height="76" rx="8" class="key"/>
-  <rect x="526" y="290" width="55" height="21" class="soft"/>
-  <text x="472" y="305" class="m">hello brave world</text>
-  <text x="472" y="340" class="m s">-- VISUAL --</text>
+  <rect x="1" y="1" width="758" height="422" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+  <text x="28" y="38" class="h">Selected command</text>
+  <text x="244" y="38" class="h">Keys typed</text>
+  <text x="456" y="38" class="h">Result in Vim</text>
+  <line x1="1" y1="56" x2="759" y2="56" class="line"/>
+  <text x="28" y="112" class="m b">C or c$</text>
+  <text x="28" y="138" class="s">Normal mode</text>
+  <rect x="244" y="98" width="54" height="38" rx="6" class="key"/>
+  <text x="271" y="123" class="c">Esc</text>
+  <rect x="306" y="98" width="40" height="38" rx="6" class="key"/>
+  <text x="326" y="123" class="m c">C</text>
+  <text x="422" y="125" class="c" style="font-size:24px;fill:#59636e">→</text>
+  <rect x="456" y="70" width="280" height="94" rx="8" class="key"/>
+  <text x="472" y="104" class="m">hello</text>
+  <rect x="537" y="87" width="2" height="23" class="sel"/>
+  <text x="472" y="146" class="m" style="fill:#59636e">-- INSERT --</text>
+  <line x1="24" y1="178" x2="736" y2="178" class="line"/>
+  <text x="28" y="234" class="m b">:e[dit] {file}</text>
+  <text x="28" y="260" class="s">With a part to fill in</text>
+  <rect x="244" y="220" width="54" height="38" rx="6" class="key"/>
+  <text x="271" y="245" class="c">Esc</text>
+  <rect x="306" y="220" width="64" height="38" rx="6" class="key"/>
+  <text x="338" y="245" class="m c">:e␣</text>
+  <text x="422" y="247" class="c" style="font-size:24px;fill:#59636e">→</text>
+  <rect x="456" y="192" width="280" height="94" rx="8" class="key"/>
+  <text x="472" y="226" class="m">hello brave world</text>
+  <text x="472" y="268" class="m">:e</text>
+  <rect x="505" y="251" width="2" height="23" class="sel"/>
+  <text x="516" y="268" class="s">you type the file name</text>
+  <line x1="24" y1="300" x2="736" y2="300" class="line"/>
+  <text x="28" y="356" class="m b">aw</text>
+  <text x="28" y="382" class="s">Visual mode</text>
+  <rect x="244" y="342" width="54" height="38" rx="6" class="key"/>
+  <text x="271" y="367" class="m c">aw</text>
+  <text x="310" y="367" class="s">no Esc</text>
+  <text x="422" y="369" class="c" style="font-size:24px;fill:#59636e">→</text>
+  <rect x="456" y="314" width="280" height="94" rx="8" class="key"/>
+  <rect x="537" y="330" width="65" height="25" class="soft"/>
+  <text x="472" y="348" class="m">hello brave world</text>
+  <text x="472" y="390" class="m" style="fill:#59636e">-- VISUAL --</text>
 </svg>
