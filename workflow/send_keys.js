@@ -15,23 +15,27 @@ function tokens(send, mode) {
   return list;
 }
 
+// Leaves the input source it selects in place.
 function selectAsciiInput() {
   ObjC.import('Carbon');
   ObjC.bindFunction('TISCopyCurrentASCIICapableKeyboardInputSource', ['id', []]);
   ObjC.bindFunction('TISSelectInputSource', ['int', ['id']]);
-  $.TISSelectInputSource($.TISCopyCurrentASCIICapableKeyboardInputSource());
+  if ($.TISSelectInputSource($.TISCopyCurrentASCIICapableKeyboardInputSource()) !== 0) {
+    throw new Error('cannot switch to a Latin input source');
+  }
   delay(0.05);
 }
 
 function run() {
   const get = name => ObjC.unwrap($.NSProcessInfo.processInfo.environment.objectForKey(name)) || '';
   const send = get('send');
-  if (send === '') return;
+  const mode = get('mode');
+  if (send === '' || !['n', 'x', 'i', 'r', 't'].includes(mode)) return;
 
   if (get('ascii_input') === '1') selectAsciiInput();
   const codes = { Esc: 53, CR: 36, Tab: 48 };
   const events = Application('System Events');
-  for (const token of tokens(send, get('mode'))) {
+  for (const token of tokens(send, mode)) {
     if (token.key) {
       events.keyCode(codes[token.key]);
       // A terminal reads Esc and a key that follows at once as Alt and the key.

@@ -33,13 +33,16 @@ Type `vimc` in Alfred, or press the hotkey, and enter one or more words. Descrip
 | `⌃↩` | Open the command's page in the Neovim help |
 | `⇧` or `⌘Y` | Preview the help page |
 
-- For a command with a part to fill in, such as `:e[dit] {file}`, typing stops where that part begins.
-- Commands for visual mode and insert mode are typed as they are. All others are preceded by `Esc`.
-- Regular expression items are typed as text.
+- A complete `:` command, such as `:wq`, is run at once. For a command with a part to fill in, such as `:e[dit] {file}`, typing stops where that part begins.
+- Commands for visual mode and insert mode are typed as they are. All others are preceded by `Esc`, except for the `q` that stops recording a macro.
+- Regular expression items are typed as text, without `Esc`.
+- Commands that only Neovim has are shown in Large Type until they are turned on in the settings.
+- `{n}|` and `{n}gt` start with a number of your choice, so they are copied instead of typed.
+- Copying gives the notation of the list, such as `:e[dit] {file}`.
 
 <img src='https://github.com/yohasebe/vim-command-workflow/blob/main/media/screencast-01.gif?raw=true' width="800" />
 
-Type `vimc-web` to open the [Vim cheat sheet](https://vim.rtorr.com) in the selected language.
+Type `vimc-web` (the keyword followed by `-web`) to open the [Vim cheat sheet](https://vim.rtorr.com) in the selected language.
 
 ## Settings
 
@@ -50,7 +53,12 @@ Open the workflow in Alfred and press **Configure Workflow…**
 | Keyword | The keyword to start a search (default: `vimc`) |
 | Language | The language of the descriptions, one of 42 (default: English). Those without a translation are shown in English |
 | Enter key | Type, type and show in Large Type, copy, or show in Large Type |
-| Input source | Switch to a Latin input source before typing, so that a Japanese, Chinese or Korean input method does not take the keys |
+| Neovim | Type commands that only Neovim has (default: off). In Vim, some of them change the text |
+| Input source | Switch to a Latin input source before typing, so that a Japanese, Chinese or Korean input method does not take the keys. The input source stays switched |
+
+### Updating from 0.1
+
+The variables `type` and `show` and the `set locale` keyword are replaced by these settings. If you had set `type` to `false`, choose **Show in Large Type** for the Enter key. The code for Burmese is now `my`.
 
 ## Development
 

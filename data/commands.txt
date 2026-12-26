@@ -5,9 +5,11 @@
 #   send  what is typed; when empty it follows from the first of the keys:
 #         [optional] parts are dropped, typing stops at the first {placeholder},
 #         and a complete ":" command is entered. "none" means it can only be copied
-#   mode  n: normal (Esc is typed first), x: visual, i: insert, t: literal text
+#   mode  n: normal (Esc is typed first), x: visual, i: insert, r: while
+#         recording a macro, t: literal text
 #   help  Vim help tag; when empty it follows from the keys
-#   en ja descriptions; when empty they come from the cheat sheet
+#   en ja descriptions; when empty they come from the cheat sheet. An en that
+#         starts with "~" rewords the cheat sheet's, whose translations stay
 
 global.helpForKeyword       :h[elp] {keyword}        _  n  _  _  _
 global.saveAsFile           :sav[eas] {file}         _  n  _  _  _
@@ -71,7 +73,7 @@ cursorMovement.CtrlPlusu    <C-u>                    _  n  _  _  _
 cursorMovement.CtrlPlusd    <C-d>                    _  n  _  _  _
 
 insertMode.i                i                        _  n  _  _  _
-insertMode.I                I                        _  n  _  _  _
+insertMode.I                I                        _  n  _  _  行の最初の非空白文字の前で挿入モード
 insertMode.a                a                        _  n  _  _  _
 insertMode.A                A                        _  n  _  _  _
 insertMode.o                o                        _  n  _  _  _
@@ -87,11 +89,11 @@ insertMode.ctrlPlust        <C-t>                    _  i  _  _  _
 insertMode.ctrlPlusd        <C-d>                    _  i  _  _  _
 insertMode.ctrlPlusn        <C-n>                    _  i  _  _  _
 insertMode.ctrlPlusp        <C-p>                    _  i  _  _  _
-insertMode.ctrlPlusrx       <C-r>{register}          _  i  i_CTRL-R  _  _
+insertMode.ctrlPlusrx       <C-r>{register}          _  i  i_CTRL-R  ~insert the contents of a register during insert mode  挿入モード中に指定したレジスタの内容を挿入
 insertMode.insertYank       <C-r>0                   _  i  i_CTRL-R  insert the last yanked text during insert mode  挿入モード中に直前にヤンクした内容を挿入
 insertMode.insertClipboard  <C-r>+                   _  i  i_CTRL-R  insert the system clipboard during insert mode  挿入モード中にシステムクリップボードの内容を挿入
 insertMode.CtrlrEqual       <C-r>={expression}       _  i  i_CTRL-R_=  insert the result of an expression during insert mode  挿入モード中に式の計算結果を挿入
-insertMode.ctrlPlusox       <C-o>{command}           _  i  _  _  _
+insertMode.ctrlPlusox       <C-o>{command}           _  i  _  ~run one normal mode command during insert mode  挿入モード中にノーマルモードのコマンドを 1 つだけ実行
 insertMode.completeFile     <C-x><C-f>               _  i  i_CTRL-X_CTRL-F  complete a file name during insert mode  挿入モード中にファイル名を補完
 insertMode.completeLine     <C-x><C-l>               _  i  i_CTRL-X_CTRL-L  complete a whole line during insert mode  挿入モード中に行全体を補完
 insertMode.completeOmni     <C-x><C-o>               _  i  i_CTRL-X_CTRL-O  omni completion during insert mode  挿入モード中にオムニ補完
@@ -105,7 +107,7 @@ editing.r                   r{char}                  _  n  r  _  _
 editing.R                   R                        _  n  _  _  _
 editing.J                   J                        _  n  _  _  _
 editing.gJ                  gJ                       _  n  _  _  _
-editing.gwip                gwip                     _  n  gw  _  _
+editing.gwip                gwip                     _  n  gw  _  段落を整形（カーソル位置はそのまま）
 editing.gqip                gqip                     _  n  gq  reformat paragraph and move to its end  段落を整形し、その末尾に移動
 editing.toggleChar          ~                        _  n  _  switch case of the character under the cursor  カーソル位置の文字の大文字と小文字を入れ替え
 editing.gTilde              g~{motion}               _  n  g~  _  _
@@ -127,7 +129,7 @@ editing.laterText           g+                       _  n  _  go to newer text s
 editing.earlier             :ea[rlier] {period}      _  n  _  go back in time, e.g. 10m, 2h  指定した時間だけ前の状態に戻る（10m、2h など）
 editing.later               :lat[er] {period}        _  n  _  go forward in time, e.g. 10m, 2h  指定した時間だけ後の状態に進む（10m、2h など）
 editing.undolist            :undol[ist]              _  n  _  list the leaves of the undo tree  アンドゥツリーの一覧を表示
-editing.dot                 .                        _  n  _  _  _
+editing.dot                 .                        _  n  _  ~repeat last change  直前の変更を繰り返す
 editing.Ctrla               <C-a>                    _  n  _  increment number  数値を増やす
 editing.Ctrlx               <C-x>                    _  n  _  decrement number  数値を減らす
 editing.addBlankBelow       :pu =''                  _  n  _  add a blank line below  下に空行を追加
@@ -208,10 +210,10 @@ registers.pasteYanked       "0p                      _  n  quote0  paste the las
 registers.blackHole         "_d{motion}              _  n  quote_  delete without changing any register  レジスタを変えずに消去
 
 marks.list                  :marks                   _  n  _  _  _
-marks.currentPositionA      ma                       _  n  m  _  _
-marks.jumpPositionA         `a                       _  n  `a  _  _
+marks.currentPositionA      ma                       _  n  m  ~set current position for mark a  _
+marks.jumpPositionA         `a                       _  n  `a  ~jump to position of mark a  _
 marks.jumpLineA             'a                       _  n  'a  jump to the line of mark a  マーク「a」の行に移動
-marks.yankToMarkA           y`a                      _  n  `a  _  _
+marks.yankToMarkA           y`a                      _  n  `a  ~yank text to position of mark a  マーク「a」の位置までヤンク
 marks.deleteMarks           :delm[arks]!             _  n  :delmarks  delete all lowercase marks in the buffer  バッファ内の小文字のマークを全て削除
 marks.backtick0             `0                       _  n  `0  _  _
 marks.backtickQuote         `"                       _  n  `quote  _  _
@@ -230,7 +232,7 @@ marks.gf                    gf                       _  n  _  go to the file und
 marks.gx                    gx                       _  n  _  open the URL or file under the cursor with the system application  カーソル下の URL やファイルを標準のアプリで開く
 
 macros.recordA              qa                       _  n  q  _  _
-macros.stopRecording        q                        _  n  _  _  _
+macros.stopRecording        q                        _  r  _  _  _
 macros.runA                 @a                       _  n  @  _  _
 macros.rerun                @@                       _  n  _  _  _
 macros.runOnLines           :%norm @a                _  n  :normal  run macro a on every line  マクロ a を全ての行で実行
@@ -280,11 +282,11 @@ indentText.retab            :ret[ab]                 _  n  _  convert tabs to ma
 exiting.colonw              :w[rite]                 _  n  _  _  _
 exiting.writeFile           :w[rite] {file}          _  n  :w_f  write (save) to another file  別のファイルに書き出す（保存）
 exiting.update              :up[date]                _  n  _  write (save) only if the file has changed  変更があるときだけ保存
-exiting.colonwsudo          :w !sudo tee %           _  n  :w_c  _  _
+exiting.colonwsudo          :w !sudo tee %:S         :w !sudo tee %:S  n  :w_c  _  sudo を使って現在のファイルに書き込み
 exiting.colonwq             :wq or :x or ZZ          _  n  _  _  _
 exiting.colonq              :q[uit]                  _  n  _  _  _
 exiting.colonqbang          :q! or ZQ                _  n  _  _  _
-exiting.colonwqa            :wqa                     _  n  _  _  _
+exiting.colonwqa            :wqa                     _  n  _  _  変更のある全てのバッファを保存して終了
 exiting.quitAll             :qa[ll]                  _  n  _  quit all windows (fails if there are unsaved changes)  全てのウィンドウを閉じて終了（未保存の変更があれば失敗）
 exiting.quitAllBang         :qa!                     _  n  _  quit all windows and throw away unsaved changes  未保存の変更を破棄して全て終了
 
@@ -301,7 +303,7 @@ searchAndReplace.gn         gn                       _  n  _  select the next se
 searchAndReplace.substituteLine  :s/{old}/{new}/g    _  n  :s  replace all old with new on the line  行内のすべての old を new に置換
 searchAndReplace.colonPercentForwardSlashOldForwardSlashNewForwardSlashg   :%s/{old}/{new}/g   _  n  :s  _  _
 searchAndReplace.colonPercentForwardSlashOldForwardSlashNewForwardSlashgc  :%s/{old}/{new}/gc  _  n  :s  _  _
-searchAndReplace.repeatSubstitute  g&                _  n  _  repeat the last substitution throughout file  直前の置換をファイル全体で繰り返す
+searchAndReplace.repeatSubstitute  g&                       _  n  _  repeat the last substitution throughout file, using the last search pattern  直前の置換をファイル全体で繰り返す（検索パターンは最後に検索したもの）
 searchAndReplace.countMatches  :%s///gn              _  n  count-items  count matches of the last search pattern  直前の検索パターンの一致数を数える
 searchAndReplace.colonnoh   :noh[lsearch]            _  n  _  _  _
 searchAndReplace.global     :g/{pattern}/{command}   _  n  :g  run a command on all lines containing pattern  パターンを含む全ての行でコマンドを実行
@@ -317,16 +319,17 @@ searchMultipleFiles.cdo     :cdo {command}           _  n  _  run a command on e
 searchMultipleFiles.cfdo    :cfd[o] {command}        _  n  _  run a command on every file in the quickfix list  Quickfix リストの各ファイルでコマンドを実行
 searchMultipleFiles.lopen   :lope[n]                 _  n  _  open the location list window  ロケーションリストのウィンドウを開く
 
-tabs.colonTabNew            :tabnew or :tabnew {file}  _  n  _  _  _
-tabs.ctrlPluswT             <C-w>T                   _  n  _  _  _
+tabs.colonTabNew            :tabnew {file}           _  n  _  _  _
+tabs.emptyTab               :tabnew                  _  n  _  open an empty tab  空の新しいタブを開く
+tabs.ctrlPluswT             <C-w>T                   _  n  _  _  現在のウィンドウを新しいタブに移動
 tabs.gt                     gt or :tabn[ext]         _  n  _  _  _
 tabs.gT                     gT or :tabp[revious]     _  n  _  _  _
 tabs.hashgt                 {n}gt                    none  n  gt  move to tab number {n}  {n} 番目のタブに移動
 tabs.lastTab                g<Tab>                   _  n  g<Tab>  go to the last accessed tab  直前に開いていたタブに移動
-tabs.colontabmove           :tabm[ove] {n}           _  n  _  _  _
+tabs.colontabmove           :tabm[ove] {n}           _  n  _  move the current tab after tab {n} (0: to the start)  現在のタブを {n} 番目のタブの後ろに移動（0 なら先頭）
 tabs.colontabc              :tabc[lose]              _  n  _  _  _
 tabs.colontabo              :tabo[nly]               _  n  _  _  _
-tabs.colontabdo             :tabdo {command}         _  n  _  _  _
+tabs.colontabdo             :tabdo {command}         _  n  _  run the command on all tabs (e.g. :tabdo setlocal number)  全てのタブでコマンドを実行（例: :tabdo setlocal number）
 tabs.tabs                   :tabs                    _  n  _  list all tabs  タブの一覧を表示
 
 workingWithMultipleFiles.colone  :e[dit] {file}      _  n  _  _  _
@@ -341,7 +344,7 @@ workingWithMultipleFiles.colonbprev  :bp[revious]    _  n  _  _  _
 workingWithMultipleFiles.alternate  <C-^>            _  n  _  switch to the previously edited file  直前に編集していたファイルに切り替え
 workingWithMultipleFiles.colonbd  :bd[elete]         _  n  _  _  _
 workingWithMultipleFiles.colonbnumber  :b[uffer] {n}  _  n  _  go to a buffer by number  番号を指定してバッファに移動
-workingWithMultipleFiles.colonbfile  :b[uffer] {file}  _  n  _  _  _
+workingWithMultipleFiles.colonbfile  :b[uffer] {file}         _  n  _  _  名前を指定してバッファに移動
 workingWithMultipleFiles.colonls  :ls or :buffers    _  n  _  _  _
 workingWithMultipleFiles.colonsp  :sp[lit] {file}    _  n  _  _  _
 workingWithMultipleFiles.colonvsp  :vs[plit] {file}  _  n  _  _  _

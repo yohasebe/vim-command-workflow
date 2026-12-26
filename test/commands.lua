@@ -20,6 +20,7 @@ for _, item in ipairs(json(vim.fn.argv(1)).items) do items[item.uid] = item end
 local B = { 'one two three', 'four five six', 'seven eight' }
 local cases = {
   { 'editing.cDollar', { 'one two' }, { 1, 5 }, 'X', { 'one X' } },
+  { 'editing.dot', { 'abc' }, { 1, 1 }, '', { 'c' }, { first = 'x' } },
   { 'editing.cc', B, { 2, 3 }, 'X', { B[1], 'X', B[3] } },
   { 'editing.ciw', { 'one two' }, { 1, 6 }, 'X', { 'one X' } },
   { 'editing.cw', { 'one two' }, { 1, 1 }, 'X', { 'X two' } },
@@ -101,6 +102,7 @@ local cases = {
   { 'marks.jumpPositionA', B, { 1, 1 }, '', B, { mark = { 'a', 2, 5 }, at = { 2, 6 } } },
   { 'marks.jumpLineA', B, { 1, 1 }, '', B, { mark = { 'a', 2, 5 }, at = { 2, 1 } } },
   { 'macros.recordA', { 'abc' }, { 1, 1 }, 'xq', { 'bc' }, { reg = { 'a', 'x' } } },
+  { 'macros.stopRecording', { 'abc' }, { 1, 1 }, '', { 'abc' }, { reg = { 'a', 'l' } } },
   { 'macros.runA', { 'abc' }, { 1, 1 }, '', { 'bc' }, { set = { 'a', 'x' } } },
   { 'macros.runOnLines', { 'abc', 'abc' }, { 1, 1 }, '', { 'bc', 'bc' }, { set = { 'a', 'x' } } },
   { 'cutAndPaste.yy', B, { 2, 1 }, '', B, { reg = { '"', B[2] .. '\n' } } },
@@ -188,6 +190,7 @@ local cases = {
   { 'searchAndReplace.gn', { 'x foo' }, { 1, 1 }, 'd', { 'x ' }, { search = 'foo' } },
   { 'searchAndReplace.substituteLine', { 'aa', 'aa' }, { 1, 1 }, 'a/X/g<CR>', { 'XX', 'aa' } },
   { 'searchAndReplace.colonPercentForwardSlashOldForwardSlashNewForwardSlashg', { 'aa', 'aa' }, { 1, 1 }, 'a/X/g<CR>', { 'XX', 'XX' } },
+  { 'searchAndReplace.repeatSubstitute', { 'foo bar', 'foo bar' }, { 1, 1 }, '', { 'foo X', 'foo X' }, { substitute = 's/foo/X/', search = 'bar' } },
   { 'searchAndReplace.global', { 'ab', 'cd' }, { 1, 1 }, 'a/s/b/X/<CR>', { 'aX', 'cd' } },
   { 'regex.replacePattern', { 'ab' }, { 1, 1 }, 'b/new &/<CR>', { 'anew b' } },
   { 'workingWithMultipleFiles.readCommand', { 'a' }, { 1, 1 }, 'echo hi<CR>', { 'a', 'hi' } },
@@ -204,12 +207,59 @@ local options = {
   ['spell.setSpellEnUs'] = 'spell',
 }
 
--- Commands that leave Neovim, start a program or wait for a reply: only looked up.
-local lookup = {
-  ['exiting.colonw'] = 'write', ['exiting.colonwq'] = 'wq', ['exiting.colonq'] = 'quit', ['exiting.colonqbang'] = 'quit',
-  ['exiting.colonwqa'] = 'wqall', ['exiting.quitAll'] = 'qall', ['exiting.quitAllBang'] = 'qall',
-  ['exiting.colonwsudo'] = 'write', ['exiting.update'] = 'update', ['global.colonTerminal'] = 'terminal',
-  ['misc.make'] = 'make', ['neovim.checkhealth'] = 'checkhealth', ['global.K'] = 'Man', ['marks.gx'] = 'Man',
+-- Commands that leave Neovim, start a program or open something: not run.
+local not_run = {
+  'exiting.colonw', 'exiting.colonwq', 'exiting.colonq', 'exiting.colonqbang', 'exiting.colonwqa', 'exiting.quitAll',
+  'exiting.quitAllBang', 'exiting.colonwsudo', 'exiting.update', 'global.colonTerminal', 'global.K', 'misc.make',
+  'marks.gx', 'neovim.checkhealth',
+}
+
+-- What is typed when it is not simply what is shown: "Esc and the keys", with
+-- Enter for a ":" command that has nothing optional and nothing to fill in.
+local typed = {
+  ['exiting.colonw'] = '<Esc>:w<CR>', ['exiting.colonwq'] = '<Esc>:wq<CR>', ['exiting.colonq'] = '<Esc>:q<CR>',
+  ['exiting.colonqbang'] = '<Esc>:q!<CR>', ['exiting.quitAll'] = '<Esc>:qa<CR>',
+  ['exiting.colonwsudo'] = '<Esc>:w !sudo tee %:S', ['exiting.update'] = '<Esc>:up<CR>',
+  ['exiting.writeFile'] = '<Esc>:w ', ['global.colonTerminal'] = '<Esc>:ter<CR>', ['misc.make'] = '<Esc>:mak<CR>',
+  ['neovim.checkhealth'] = '<Esc>:checkh<CR>', ['tabs.colonTabNew'] = '<Esc>:tabnew ',
+  ['tabs.gt'] = '<Esc>gt', ['tabs.gT'] = '<Esc>gT', ['tabs.hashgt'] = '', ['cursorMovement.column'] = '',
+  ['diff.do'] = '<Esc>do', ['diff.dp'] = '<Esc>dp', ['workingWithMultipleFiles.colonls'] = '<Esc>:ls<CR>',
+  ['workingWithMultipleFiles.windowOnly'] = '<Esc><C-w>o', ['cursorMovement.fiveG'] = '<Esc>5gg',
+  ['regex.backSlashEqual'] = '\\=',
+}
+
+-- Commands that rightly complain about having nothing to work on here.
+local complaints = {
+  ['diff.do'] = 'E99',
+  ['diff.dp'] = 'E99',
+  ['folds.za'] = 'E490',
+  ['folds.zc'] = 'E490',
+  ['folds.zd'] = 'E490',
+  ['folds.zo'] = 'E490',
+  ['global.closePane'] = 'E444',
+  ['insertMode.completeOmni'] = 'E764',
+  ['marks.backtick0'] = 'E20',
+  ['marks.backtickBacktick'] = 'E20',
+  ['marks.ctrlPlusCloseSquare'] = 'E426',
+  ['marks.gf'] = 'E447',
+  ['marks.lastInsert'] = 'E20',
+  ['marks.tagBack'] = 'E73',
+  ['misc.cdFile'] = 'E499',
+  ['searchMultipleFiles.coloncn'] = 'E42',
+  ['searchMultipleFiles.coloncp'] = 'E42',
+  ['searchMultipleFiles.lopen'] = 'E776',
+  ['spell.closeBrackets'] = 'E756',
+  ['spell.openBrackets'] = 'E756',
+  ['spell.zg'] = 'E764',
+  ['spell.zug'] = 'E764',
+  ['spell.zw'] = 'E764',
+  ['tabs.colontabc'] = 'E784',
+  ['workingWithMultipleFiles.alternate'] = 'E23',
+  ['workingWithMultipleFiles.colonWa'] = 'E141',
+  ['workingWithMultipleFiles.colonbd'] = 'E89',
+  ['workingWithMultipleFiles.ctrlPluswq'] = 'E173',
+  ['workingWithMultipleFiles.explore'] = 'E499',
+  ['workingWithMultipleFiles.reload'] = 'E32',
 }
 
 local failures = {}
@@ -224,6 +274,10 @@ local function prepare(lines, cursor, o)
   vim.bo.cindent = o.cindent or false
   if o.comment then vim.bo.commentstring = o.comment end
   vim.api.nvim_buf_set_lines(0, 0, -1, true, lines)
+  if o.substitute then
+    vim.cmd(o.substitute)
+    vim.api.nvim_buf_set_lines(0, 0, -1, true, lines)
+  end
   vim.fn.setreg('"', '')
   if o.set then vim.fn.setreg(o.set[1], o.set[2]) end
   if o.search then vim.fn.setreg('/', o.search) end
@@ -235,6 +289,8 @@ end
 local function before(item, o)
   local mode = item.variables.mode
   if mode == 'x' then return (o.visual or 'v') .. (o.select or '') end
+  if o.first then return o.first end
+  if mode == 'r' then return 'qal' end
   if mode == 'i' then return 'a' .. (o.typed or '') end
   return ''
 end
@@ -275,32 +331,125 @@ vim.bo.fileencoding = 'latin1'
 feed(keys['settings.setFencUtf'])
 if vim.bo.fileencoding ~= 'utf-8' then fail('settings.setFencUtf', 'encoding is ' .. vim.bo.fileencoding) end
 
-for id, command in pairs(lookup) do
-  tested[id] = true
-  if not items[id] then fail(id, 'no such command')
-  elseif vim.fn.exists(':' .. command) ~= 2 then fail(id, 'no command ' .. command) end
+-- What is typed has to agree with what is shown.
+local function shown(item)
+  local v, keys_shown = item.variables, item.variables.keys
+  if v.mode == 't' then return keys_shown end
+  local text = keys_shown:gsub('Ctrl%+(.) ?', '<C-%1>'):gsub('<C%-(.)> ?', '<C-%1>'):gsub('g <C', 'g<C')
+    :gsub('g Tab', 'g<Tab>'):gsub('^Esc$', '<Esc>'):gsub('^%+ or Enter$', '+')
+    :gsub(' or .*$', '')
+  local command = text:match('^:')
+  if command then text = text:gsub('%[%a+%]', '') end
+  local open = text:find('{%w+}')
+  if open then text = text:sub(1, open - 1) end
+  if command and not open then text = text .. '<CR>' end
+  return (v.mode == 'n' and '<Esc>' or '') .. text
+end
+for id, item in pairs(items) do
+  local want = typed[id] or shown(item)
+  local got = keys[id]:gsub('<lt>', '<')
+  if got ~= want then fail(id, 'types ' .. got .. ' instead of ' .. want) end
 end
 
--- Every other command has to be one Neovim knows.
-local unknown = { E492 = true, E488 = true, E518 = true, E474 = true, E475 = true, E471 = true, E10 = true, E464 = true }
-local smoke = 0
-for id, item in pairs(items) do
-  local typed, mode = keys[id], item.variables.mode
-  if not tested[id] and typed ~= '' and mode ~= 't' then
+local excluded = 0
+for _, id in ipairs(not_run) do
+  tested[id] = true
+  excluded = excluded + 1
+  if not items[id] then fail(id, 'no such command') end
+end
+for _, id in ipairs({ 'neovim.rename', 'neovim.codeAction', 'neovim.references', 'neovim.implementation', 'neovim.symbols',
+  'neovim.nextDiagnostic', 'neovim.previousDiagnostic', 'neovim.showDiagnostic', 'neovim.comment', 'marks.gx' }) do
+  if vim.fn.maparg(items[id].variables.send, 'n') == '' then fail(id, 'no mapping in Neovim') end
+end
+
+-- Every other command has to run without an error but those listed above.
+local smoke, literal = 0, 0
+local ids = vim.tbl_keys(items)
+table.sort(ids)
+for _, id in ipairs(ids) do
+  local item = items[id]
+  local mode = item.variables.mode
+  if mode == 't' or keys[id] == '' then
+    literal = literal + 1
+  elseif not tested[id] then
     smoke = smoke + 1
-    prepare(B, { 1, 1 }, {})
-    local _, err = pcall(feed, before(item, {}) .. typed .. '<Esc>')
+    prepare(B, { 1, 1 }, { search = 'one', set = { 'a', 'l' } })
+    local _, err = pcall(feed, before(item, {}) .. keys[id] .. '<Esc>')
     local message = vim.v.errmsg .. ' ' .. tostring(err or '')
     local code = message:match('E%d+')
-    if code and unknown[code] then fail(id, message) end
+    if code and complaints[id] ~= code then fail(id, message) end
+    if complaints[id] and not code then fail(id, 'expected ' .. complaints[id]) end
     if vim.fn.reg_recording() ~= '' then feed('q') end
     if vim.fn.getcmdwintype() ~= '' then vim.cmd('quit') end
-    local name = typed:match('^<Esc>:([%a]+)')
-    if name and vim.fn.exists(':' .. name) ~= 2 and vim.fn.exists(':' .. name) ~= 1 then fail(id, 'no command ' .. name) end
   end
 end
 
-local out = string.format('%d checked by result, %d by name, %d run without an unknown command, %d failed\n',
-  #cases + vim.tbl_count(options), vim.tbl_count(lookup), smoke, #failures)
+-- Tabs, windows, buffers, folds, the quickfix list and diffs.
+local function check(id, got, want)
+  if not vim.deep_equal(got, want) then fail(id, vim.inspect(got) .. ' instead of ' .. vim.inspect(want)) end
+end
+local function count(what) return vim.fn[what]('$') end
+prepare(B, { 1, 1 }, {})
+feed(keys['tabs.emptyTab']) check('tabs.emptyTab', count('tabpagenr'), 2)
+feed(keys['tabs.gt']) check('tabs.gt', vim.fn.tabpagenr(), 1)
+feed(keys['tabs.gT']) check('tabs.gT', vim.fn.tabpagenr(), 2)
+feed(keys['tabs.lastTab']) check('tabs.lastTab', vim.fn.tabpagenr(), 1)
+feed(keys['tabs.colontabmove'] .. '2<CR>') check('tabs.colontabmove', vim.fn.tabpagenr(), 2)
+feed(keys['tabs.colontabc']) check('tabs.colontabc', count('tabpagenr'), 1)
+feed(keys['tabs.colonTabNew'] .. 'other<CR>') check('tabs.colonTabNew', vim.fn.bufname(), 'other')
+feed(keys['tabs.colontabo']) check('tabs.colontabo', count('tabpagenr'), 1)
+prepare(B, { 1, 1 }, {})
+local W = 'workingWithMultipleFiles.'
+feed(keys[W .. 'ctrlPlusws']) check(W .. 'ctrlPlusws', vim.fn.winlayout()[1], 'col')
+feed(keys[W .. 'ctrlPluswj']) check(W .. 'ctrlPluswj', vim.fn.winnr(), 2)
+feed(keys[W .. 'ctrlPluswk']) check(W .. 'ctrlPluswk', vim.fn.winnr(), 1)
+feed(keys[W .. 'ctrlPlusww']) check(W .. 'ctrlPlusww', vim.fn.winnr(), 2)
+feed(keys['tabs.ctrlPluswT']) check('tabs.ctrlPluswT', count('tabpagenr'), 2)
+feed(keys[W .. 'ctrlPluswv']) check(W .. 'ctrlPluswv', vim.fn.winlayout()[1], 'row')
+feed(keys[W .. 'ctrlPluswl']) check(W .. 'ctrlPluswl', vim.fn.winnr(), 2)
+feed(keys[W .. 'ctrlPluswh']) check(W .. 'ctrlPluswh', vim.fn.winnr(), 1)
+feed(keys[W .. 'windowOnly']) check(W .. 'windowOnly', count('winnr'), 1)
+prepare(B, { 1, 1 }, {})
+feed(keys[W .. 'colonsp'] .. 'other<CR>') check(W .. 'colonsp', vim.fn.bufname(), 'other')
+feed(keys[W .. 'ctrlPluswq']) check(W .. 'ctrlPluswq', count('winnr'), 1)
+
+prepare({ 'a', 'b', 'c', 'd' }, { 1, 1 }, {})
+vim.wo.foldmethod = 'manual'
+feed(keys['folds.zf'] .. 'j') check('folds.zf', vim.fn.foldclosed(1), 1)
+feed(keys['folds.zo']) check('folds.zo', vim.fn.foldclosed(1), -1)
+feed(keys['folds.zc']) check('folds.zc', vim.fn.foldclosed(1), 1)
+feed(keys['folds.za']) check('folds.za', vim.fn.foldclosed(1), -1)
+feed(keys['folds.closeAll']) check('folds.closeAll', vim.fn.foldclosed(1), 1)
+feed(keys['folds.openAll']) check('folds.openAll', vim.fn.foldclosed(1), -1)
+feed(keys['folds.zm']) check('folds.zm', vim.fn.foldclosed(1), 1)
+feed(keys['folds.zr']) check('folds.zr', vim.fn.foldclosed(1), -1)
+feed(keys['folds.zd']) check('folds.zd', vim.fn.foldlevel(1), 0)
+
+prepare(B, { 1, 1 }, {})
+local here = vim.api.nvim_get_current_buf()
+vim.fn.setqflist({ { bufnr = here, lnum = 1, col = 1 }, { bufnr = here, lnum = 3, col = 1 } })
+feed(keys['searchMultipleFiles.coloncn']) check('searchMultipleFiles.coloncn', vim.fn.line('.'), 3)
+feed(keys['searchMultipleFiles.coloncp']) check('searchMultipleFiles.coloncp', vim.fn.line('.'), 1)
+feed(keys['searchMultipleFiles.coloncopen']) check('searchMultipleFiles.coloncopen', vim.bo.buftype, 'quickfix')
+feed(keys['searchMultipleFiles.coloncclose']) check('searchMultipleFiles.coloncclose', count('winnr'), 1)
+
+for _, id in ipairs({ 'diff.do', 'diff.dp' }) do
+  prepare({ 'a', 'b' }, { 1, 1 }, {})
+  local left = vim.api.nvim_get_current_buf()
+  feed(keys['diff.colonDiffthis'])
+  vim.cmd('new')
+  vim.api.nvim_buf_set_lines(0, 0, -1, true, { 'a', 'X' })
+  feed(keys['diff.colonDiffthis'])
+  feed('gg' .. keys['diff.closeSquarec']) check('diff.closeSquarec', vim.fn.line('.'), 2)
+  feed(keys[id])
+  local want = id == 'diff.do' and { 'a', 'b' } or { 'a', 'X' }
+  check(id, vim.api.nvim_buf_get_lines(left, 0, -1, true), want)
+  check(id, vim.api.nvim_buf_get_lines(0, 0, -1, true), want)
+  feed(keys['diff.colonDiffoff']) check('diff.colonDiffoff', vim.wo.diff, false)
+end
+
+local results = #cases + vim.tbl_count(options) + 1
+local out = string.format('%d commands: %d checked by result, %d run, %d not run, %d literal or copied; %d failures\n',
+  vim.tbl_count(items), results, smoke, excluded, literal, #failures)
 io.stdout:write(table.concat(failures, '\n') .. '\n' .. out)
 vim.cmd(#failures == 0 and 'qall!' or 'cquit')

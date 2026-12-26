@@ -17,7 +17,10 @@ module VimCommands
   Command = Struct.new(:id, :category, :name, :keys, :send, :mode, :help, :en, :ja)
 
   # Scripts written without spaces between words, where Alfred finds no word starts.
-  UNSPACED = /[\p{Han}々〆ー]+|\p{Hiragana}+|[\p{Katakana}ー]+|\p{Thai}+|\p{Khmer}+|\p{Myanmar}+/.freeze
+  UNSPACED = /[\p{Han}\p{Hiragana}\p{Katakana}々〆ー]+|\p{Thai}+|\p{Khmer}+|\p{Myanmar}+/.freeze
+  MODES = %w[n x i r t].freeze
+  # The only names in <> that send_keys.js types as keys.
+  SPECIAL = /<(?!Esc>|CR>|Tab>|C-.>)\w[^<>]*>/.freeze
 
   module_function
 
@@ -29,9 +32,14 @@ module VimCommands
 
   def commands
     rows("commands.txt").map do |id, keys, send, mode, help, en, ja|
+      raise "unknown mode: #{id}" unless MODES.include?(mode)
+
       category, name = id.split(".", 2)
       first = keys.split(" or ").first
-      Command.new(id, category, name, keys, send || derive_send(first, mode), mode,
+      send ||= derive_send(first, mode)
+      raise "unknown key: #{id}" if mode != "t" && send =~ SPECIAL
+
+      Command.new(id, category, name, keys, send, mode,
                   help || derive_help(first, mode), en, ja)
     end
   end
@@ -55,7 +63,8 @@ module VimCommands
 
   # What is shown and copied: <C-w>s becomes Ctrl+w s.
   def display(keys)
-    keys.gsub(/<C-(.)>(?=(.?))/) { "Ctrl+#{$1}#{" " unless ["", " "].include?($2)}" }
+    keys.gsub(/(?<=\w)(?=<(?:C-.|Tab)>)/, " ")
+        .gsub(/<C-(.)>(?=(.?))/) { "Ctrl+#{$1}#{" " unless ["", " "].include?($2)}" }
         .gsub("<Esc>", "Esc").gsub("<CR>", "Enter").gsub("<Tab>", "Tab")
   end
 
@@ -69,9 +78,9 @@ module VimCommands
     "#{HELP_URL}#{file.delete_suffix(".txt")}/##{CGI.escape(tag).gsub("+", "%20")}"
   end
 
-  def plain(text)
+  def plain(text, capital: true)
     text = CGI.unescapeHTML(text.gsub(/<[^>]+>/, "")).gsub(/[[:space:]]+/, " ").strip
-    text[0..0].upcase + text[1..].to_s
+    capital ? text[0..0].upcase + text[1..].to_s : text
   end
 
   # Every place a word can start in unspaced text, so that a search for the
@@ -85,10 +94,12 @@ module VimCommands
     commands.map do |c|
       icon, category_en, category_ja, section = categories.fetch(c.category)
       section ||= c.category
-      en = plain(c.en || english.dig(section, "commands", c.name) || raise("no description: #{c.id}"))
+      reworded = c.en&.start_with?("~")
+      en = plain(c.en&.delete_prefix("~") || english.dig(section, "commands", c.name) || raise("no description: #{c.id}"))
       own = ja ? c.ja : nil
-      translated = locale.dig(section, "commands", c.name) unless c.en && !ja
-      title = plain(own || translated || en)
+      translated = locale.dig(section, "commands", c.name) unless c.en && !reworded && !ja
+      translated = nil if reworded && locale["lang"] == "en_us"
+      title = plain(own || translated || en, capital: !ja)
       category_en ||= english.dig(c.category, "title")
       category = (ja ? category_ja : nil) || (locale.dig(section, "title") if section == c.category) || category_en
       keys = display(c.keys)
@@ -104,6 +115,7 @@ module VimCommands
         "text" => { "copy" => keys, "largetype" => "#{title}\n\n#{keys}" },
         "quicklookurl" => url,
         "variables" => { "send" => c.send == "none" ? "" : c.send, "mode" => c.mode, "keys" => keys,
+                         "editor" => c.category == "neovim" ? "neovim" : "any",
                          "desc" => title, "help" => url }
       }
     end

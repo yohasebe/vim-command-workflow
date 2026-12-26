@@ -87,18 +87,6 @@
 				<key>modifiersubtext</key>
 				<string></string>
 				<key>sourceoutputuid</key>
-				<string>930302F0-D4F6-511B-B2B4-4F7011324103</string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-			<dict>
-				<key>destinationuid</key>
-				<string>028D44D7-BB47-5C5D-BB42-6F3B4D9500B2</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>sourceoutputuid</key>
 				<string>B2D3D8ED-75D6-53EF-AD5A-E4307DAF0310</string>
 				<key>vitoclose</key>
 				<false/>
@@ -117,16 +105,54 @@
 			</dict>
 			<dict>
 				<key>destinationuid</key>
-				<string>AA0A77DA-0BD6-5D69-8676-53F12070754F</string>
+				<string>C0ADF38A-6A03-5AF9-8957-A3DAC7F698D8</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
 				<string></string>
 				<key>sourceoutputuid</key>
-				<string>A10BD57E-E93E-5B0A-AD58-523190DFD902</string>
+				<string>B2F02ADD-421C-521C-8EF1-10A713F92D3D</string>
 				<key>vitoclose</key>
 				<false/>
 			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>028D44D7-BB47-5C5D-BB42-6F3B4D9500B2</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>sourceoutputuid</key>
+				<string>930302F0-D4F6-511B-B2B4-4F7011324103</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>AA0A77DA-0BD6-5D69-8676-53F12070754F</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>AA0A77DA-0BD6-5D69-8676-53F12070754F</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>FBA27970-2819-565E-8898-39830A3F43F8</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>FBA27970-2819-565E-8898-39830A3F43F8</key>
+		<array>
 			<dict>
 				<key>destinationuid</key>
 				<string>C0ADF38A-6A03-5AF9-8957-A3DAC7F698D8</string>
@@ -135,17 +161,7 @@
 				<key>modifiersubtext</key>
 				<string></string>
 				<key>sourceoutputuid</key>
-				<string>A10BD57E-E93E-5B0A-AD58-523190DFD902</string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-			<dict>
-				<key>destinationuid</key>
-				<string>AA0A77DA-0BD6-5D69-8676-53F12070754F</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
+				<string>524AC321-F561-51EA-A4D4-9F8B1F9F7221</string>
 				<key>vitoclose</key>
 				<false/>
 			</dict>
@@ -250,20 +266,6 @@ cat "$list"</string>
 				<array>
 					<dict>
 						<key>inputstring</key>
-						<string>{var:send}</string>
-						<key>matchcasesensitive</key>
-						<false/>
-						<key>matchmode</key>
-						<integer>4</integer>
-						<key>matchstring</key>
-						<string>^$</string>
-						<key>outputlabel</key>
-						<string>cannot be typed</string>
-						<key>uid</key>
-						<string>930302F0-D4F6-511B-B2B4-4F7011324103</string>
-					</dict>
-					<dict>
-						<key>inputstring</key>
 						<string>{var:enter}</string>
 						<key>matchcasesensitive</key>
 						<false/>
@@ -282,9 +284,9 @@ cat "$list"</string>
 						<key>matchcasesensitive</key>
 						<false/>
 						<key>matchmode</key>
-						<integer>0</integer>
+						<integer>4</integer>
 						<key>matchstring</key>
-						<string>show</string>
+						<string>^(?!type(_show)?$)</string>
 						<key>outputlabel</key>
 						<string>show</string>
 						<key>uid</key>
@@ -292,17 +294,31 @@ cat "$list"</string>
 					</dict>
 					<dict>
 						<key>inputstring</key>
-						<string>{var:enter}</string>
+						<string>{var:editor} {var:neovim}</string>
 						<key>matchcasesensitive</key>
 						<false/>
 						<key>matchmode</key>
-						<integer>0</integer>
+						<integer>4</integer>
 						<key>matchstring</key>
-						<string>type_show</string>
+						<string>^neovim(?! 1$)</string>
 						<key>outputlabel</key>
-						<string>type and show</string>
+						<string>not Neovim</string>
 						<key>uid</key>
-						<string>A10BD57E-E93E-5B0A-AD58-523190DFD902</string>
+						<string>B2F02ADD-421C-521C-8EF1-10A713F92D3D</string>
+					</dict>
+					<dict>
+						<key>inputstring</key>
+						<string>{var:send}</string>
+						<key>matchcasesensitive</key>
+						<false/>
+						<key>matchmode</key>
+						<integer>4</integer>
+						<key>matchstring</key>
+						<string>^$</string>
+						<key>outputlabel</key>
+						<string>cannot be typed</string>
+						<key>uid</key>
+						<string>930302F0-D4F6-511B-B2B4-4F7011324103</string>
 					</dict>
 				</array>
 				<key>elselabel</key>
@@ -449,6 +465,38 @@ cat "$list"</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>conditions</key>
+				<array>
+					<dict>
+						<key>inputstring</key>
+						<string>{var:enter}</string>
+						<key>matchcasesensitive</key>
+						<false/>
+						<key>matchmode</key>
+						<integer>0</integer>
+						<key>matchstring</key>
+						<string>type_show</string>
+						<key>outputlabel</key>
+						<string>and show</string>
+						<key>uid</key>
+						<string>524AC321-F561-51EA-A4D4-9F8B1F9F7221</string>
+					</dict>
+				</array>
+				<key>elselabel</key>
+				<string></string>
+				<key>hideelse</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.conditional</string>
+			<key>uid</key>
+			<string>FBA27970-2819-565E-8898-39830A3F43F8</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string># Vim Command Alfred Workflow
@@ -484,11 +532,14 @@ Type `vimc` in Alfred, or press the hotkey, and enter one or more words. Descrip
 | `⌃↩` | Open the command's page in the Neovim help |
 | `⇧` or `⌘Y` | Preview the help page |
 
-- For a command with a part to fill in, such as `:e[dit] {file}`, typing stops where that part begins.
-- Commands for visual mode and insert mode are typed as they are. All others are preceded by `Esc`.
-- Regular expression items are typed as text.
+- A complete `:` command, such as `:wq`, is run at once. For a command with a part to fill in, such as `:e[dit] {file}`, typing stops where that part begins.
+- Commands for visual mode and insert mode are typed as they are. All others are preceded by `Esc`, except for the `q` that stops recording a macro.
+- Regular expression items are typed as text, without `Esc`.
+- Commands that only Neovim has are shown in Large Type until they are turned on in the settings.
+- `{n}|` and `{n}gt` start with a number of your choice, so they are copied instead of typed.
+- Copying gives the notation of the list, such as `:e[dit] {file}`.
 
-Type `vimc-web` to open the [Vim cheat sheet](https://vim.rtorr.com) in the selected language.
+Type `vimc-web` (the keyword followed by `-web`) to open the [Vim cheat sheet](https://vim.rtorr.com) in the selected language.
 
 ## Settings
 
@@ -499,7 +550,12 @@ Open the workflow in Alfred and press **Configure Workflow…**
 | Keyword | The keyword to start a search (default: `vimc`) |
 | Language | The language of the descriptions, one of 42 (default: English). Those without a translation are shown in English |
 | Enter key | Type, type and show in Large Type, copy, or show in Large Type |
-| Input source | Switch to a Latin input source before typing, so that a Japanese, Chinese or Korean input method does not take the keys |
+| Neovim | Type commands that only Neovim has (default: off). In Vim, some of them change the text |
+| Input source | Switch to a Latin input source before typing, so that a Japanese, Chinese or Korean input method does not take the keys. The input source stays switched |
+
+### Updating from 0.1
+
+The variables `type` and `show` and the `set locale` keyword are replaced by these settings. If you had set `type` to `false`, choose **Show in Large Type** for the Enter key. The code for Burmese is now `my`.
 </string>
 	<key>uidata</key>
 	<dict>
@@ -565,6 +621,13 @@ Open the workflow in Alfred and press **Configure Workflow…**
 			<integer>640</integer>
 			<key>ypos</key>
 			<integer>340</integer>
+		</dict>
+		<key>FBA27970-2819-565E-8898-39830A3F43F8</key>
+		<dict>
+			<key>xpos</key>
+			<integer>840</integer>
+			<key>ypos</key>
+			<integer>70</integer>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -814,6 +877,25 @@ Open the workflow in Alfred and press **Configure Workflow…**
 			<key>config</key>
 			<dict>
 				<key>default</key>
+				<false/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Type commands that only Neovim has</string>
+			</dict>
+			<key>description</key>
+			<string>In Vim, some of these change the text. When off, they are shown in Large Type instead.</string>
+			<key>label</key>
+			<string>Neovim</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>neovim</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
 				<true/>
 				<key>required</key>
 				<false/>
@@ -821,7 +903,7 @@ Open the workflow in Alfred and press **Configure Workflow…**
 				<string>Switch to a Latin input source before typing</string>
 			</dict>
 			<key>description</key>
-			<string>For input methods such as Japanese, Chinese and Korean.</string>
+			<string>For input methods such as Japanese, Chinese and Korean. The input source stays switched.</string>
 			<key>label</key>
 			<string>Input source</string>
 			<key>type</key>
