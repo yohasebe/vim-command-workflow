@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436" role="img" aria-labelledby="t d">
+  <title id="t">Searching for a command</title>
+  <desc id="d">The search "vimc end line" lists commands such as C, A and D. Return types the selected command, Command-Return copies it, Option-Return shows it in Large Type and Control-Return opens the Neovim help.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 15px }
+    .m { font-family: ui-monospace, Menlo, Consolas, monospace }
+    .s { font-size: 12.5px; fill: #59636e }
+    .h { font-size: 13px; font-weight: 600; fill: #59636e }
+    .c { text-anchor: middle }
+    .w { fill: #ffffff }
+    .key { fill: #f6f8fa; stroke: #afb8c1 }
+    .line { stroke: #d1d9e0 }
+    .sel { fill: #2b7a4b }
+    .soft { fill: #cfe8d8 }
+  </style>
+  <rect x="1" y="1" width="758" height="434" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+
+  <rect x="24" y="22" width="712" height="50" rx="9" class="key"/>
+  <text x="42" y="54" class="m" style="font-size:20px"><tspan style="fill:#2b7a4b;font-weight:600">vimc</tspan> end line</text>
+  <rect x="204" y="36" width="2" height="23" class="sel"/>
+
+  <rect x="24" y="84" width="712" height="54" rx="8" class="sel"/>
+  <rect x="38" y="94" width="84" height="34" rx="6" fill="#ffffff"/>
+  <text x="80" y="116" class="m c">C or c$</text>
+  <text x="140" y="107" class="w" style="font-weight:600">Change (replace) to the end of the line</text>
+  <text x="140" y="127" class="s w">Editing</text>
+  <text x="716" y="117" class="w" text-anchor="end" style="font-size:18px">↩</text>
+
+  <rect x="38" y="148" width="84" height="34" rx="6" class="key"/>
+  <text x="80" y="170" class="m c">A</text>
+  <text x="140" y="161">Insert (append) at the end of the line</text>
+  <text x="140" y="181" class="s">Insert mode</text>
+  <line x1="38" y1="192" x2="722" y2="192" class="line"/>
+
+  <rect x="38" y="202" width="84" height="34" rx="6" class="key"/>
+  <text x="80" y="224" class="m c">D or d$</text>
+  <text x="140" y="215">Delete (cut) to the end of the line</text>
+  <text x="140" y="235" class="s">Cut and paste</text>
+  <line x1="38" y1="246" x2="722" y2="246" class="line"/>
+
+  <rect x="38" y="256" width="84" height="34" rx="6" class="key"/>
+  <text x="80" y="278" class="m c">y$</text>
+  <text x="140" y="269">Yank (copy) to end of line</text>
+  <text x="140" y="289" class="s">Cut and paste</text>
+
+  <line x1="1" y1="312" x2="759" y2="312" class="line"/>
+  <text x="24" y="339" class="h">With the selected command</text>
+  <g>
+    <rect x="24" y="354" width="169" height="60" rx="9" class="soft"/>
+    <text x="108" y="379" class="c" style="font-weight:600">↩</text>
+    <text x="108" y="401" class="c">Type it in Vim</text>
+    <rect x="205" y="354" width="169" height="60" rx="9" class="key"/>
+    <text x="289" y="379" class="c" style="font-weight:600">⌘ ↩</text>
+    <text x="289" y="401" class="c">Copy</text>
+    <rect x="386" y="354" width="169" height="60" rx="9" class="key"/>
+    <text x="470" y="379" class="c" style="font-weight:600">⌥ ↩</text>
+    <text x="470" y="401" class="c">Large Type</text>
+    <rect x="567" y="354" width="169" height="60" rx="9" class="key"/>
+    <text x="651" y="379" class="c" style="font-weight:600">⌃ ↩</text>
+    <text x="651" y="401" class="c">Neovim help</text>
+  </g>
+</svg>

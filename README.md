@@ -6,7 +6,7 @@ This workflow searches a cheat sheet of more than 400 Vim commands and types the
 
 The descriptions build on the multilingual [vim-cheat-sheet](https://github.com/rtorr/vim-cheat-sheet) project.
 
-<img src='https://github.com/yohasebe/vim-command-workflow/blob/main/media/screenshot-01.png?raw=true' width="700" />
+<img src="media/search.svg" alt="Searching for a command and what can be done with it" width="700" />
 
 ## Requirements
 
@@ -40,7 +40,7 @@ Type `vimc` in Alfred, or press the hotkey, and enter one or more words. Descrip
 - `{n}|` and `{n}gt` start with a number of your choice, so they are copied instead of typed.
 - Copying gives the notation of the list, such as `:e[dit] {file}`.
 
-<img src='https://github.com/yohasebe/vim-command-workflow/blob/main/media/screencast-01.gif?raw=true' width="800" />
+<img src="media/typing.svg" alt="The keys typed for a command and the result in Vim" width="700" />
 
 Type `vimc-web` (the keyword followed by `-web`) to open the [Vim cheat sheet](https://vim.rtorr.com) in the selected language.
 
