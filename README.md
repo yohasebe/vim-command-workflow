@@ -28,7 +28,7 @@ Type `vimc` in Alfred, or press the hotkey, and enter one or more words. Descrip
 | Key | Action |
 | --- | --- |
 | `↩` | Type the command (can be changed in the settings) |
-| `⌘↩` | Copy the command |
+| `⌘↩` | Copy the command (a notification appears) |
 | `⌥↩` | Show the command in Large Type |
 | `⌃↩` | Open the command's page in the Neovim help |
 | `⇧` or `⌘Y` | Preview the help page |

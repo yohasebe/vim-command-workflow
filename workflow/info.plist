@@ -8,6 +8,19 @@
 	<string>Productivity</string>
 	<key>connections</key>
 	<dict>
+		<key>028D44D7-BB47-5C5D-BB42-6F3B4D9500B2</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>1992EA86-56B3-52D6-A249-9C8A677330C2</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>642747E5-836A-4CEE-9DAA-2632517D31FE</key>
 		<array>
 			<dict>
@@ -411,12 +424,14 @@ cat "$list"</string>
 			<dict>
 				<key>browser</key>
 				<string></string>
+				<key>skipqueryencode</key>
+				<true/>
+				<key>skipvarencode</key>
+				<true/>
 				<key>spaces</key>
 				<string></string>
 				<key>url</key>
 				<string>{var:help}</string>
-				<key>utf8</key>
-				<false/>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.action.openurl</string>
@@ -451,12 +466,14 @@ cat "$list"</string>
 			<dict>
 				<key>browser</key>
 				<string></string>
+				<key>skipqueryencode</key>
+				<true/>
+				<key>skipvarencode</key>
+				<true/>
 				<key>spaces</key>
 				<string></string>
 				<key>url</key>
 				<string>https://vim.rtorr.com/lang/{var:locale}</string>
-				<key>utf8</key>
-				<false/>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.action.openurl</string>
@@ -497,6 +514,27 @@ cat "$list"</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<false/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{var:keys}</string>
+				<key>title</key>
+				<string>Copied</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>1992EA86-56B3-52D6-A249-9C8A677330C2</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string># Vim Command Alfred Workflow
@@ -527,7 +565,7 @@ Type `vimc` in Alfred, or press the hotkey, and enter one or more words. Descrip
 | Key | Action |
 | --- | --- |
 | `↩` | Type the command (can be changed in the settings) |
-| `⌘↩` | Copy the command |
+| `⌘↩` | Copy the command (a notification appears) |
 | `⌥↩` | Show the command in Large Type |
 | `⌃↩` | Open the command's page in the Neovim help |
 | `⇧` or `⌘Y` | Preview the help page |
@@ -563,6 +601,13 @@ The variables `type` and `show` and the `set locale` keyword are replaced by the
 		<dict>
 			<key>xpos</key>
 			<integer>640</integer>
+			<key>ypos</key>
+			<integer>190</integer>
+		</dict>
+		<key>1992EA86-56B3-52D6-A249-9C8A677330C2</key>
+		<dict>
+			<key>xpos</key>
+			<integer>840</integer>
 			<key>ypos</key>
 			<integer>190</integer>
 		</dict>
